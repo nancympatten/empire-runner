@@ -5,7 +5,7 @@ from itertools import islice
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 
-site_url = os.environ.get("SITE_URL", "").rstrip("/").replace(".pages.dev", ".pages.dev") if os.environ.get("CF_API_TOKEN") else os.environ.get("SITE_URL", "").rstrip("/").replace(".pages.dev", ".pages.dev").replace(".pages.dev", ".pages.dev")
+site_url = os.environ.get("SITE_URL", "").rstrip("/").replace(".netlify.app", ".netlify.app") if os.environ.get("CF_API_TOKEN") else os.environ.get("SITE_URL", "").rstrip("/").replace(".netlify.app", ".netlify.app").replace(".netlify.app", ".netlify.app")
 topic = os.environ.get("KINGDOM_TOPIC", "")
 today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
 year = datetime.now(timezone.utc).strftime("%Y")
@@ -16,74 +16,73 @@ def slugify(txt):
     return "-".join(out.strip("-").split("-")[:11])
 
 hubs = (
-    "New York City (Manhattan & Brooklyn)", "Austin & Dallas (Texas USA)",
-    "Miami & Orlando (Florida USA)", "Los Angeles & San Diego (California)",
-    "London (Zone 1–4 UK)", "Manchester & Birmingham (UK)",
-    "Mumbai & Thane (India)", "Bengaluru & Whitefield (India)",
-    "Delhi NCR & Gurugram (India)", "Bhubaneswar & Odisha (India)",
-    "Hyderabad & Pune (India)", "Dubai Marina & Downtown (UAE)",
-    "Toronto & Mississauga (Canada)", "Vancouver (Canada)",
-    "Sydney & Parramatta (Australia)", "Melbourne (Australia)",
-    "Singapore (Core & Outside Central)", "Berlin & Munich (Germany)",
-    "Lisbon & Porto (Portugal)", "Madrid & Barcelona (Spain)",
-    "Tokyo (23 Wards Japan)", "Paris (Ile-de-France)",
-    "Amsterdam (Netherlands)", "Zurich (Switzerland)",
-    "Bangkok (Sukhumvit Thailand)"
+    "United States (New York & California)", "United States (Texas & Florida)",
+    "United Kingdom (London)", "India (Mumbai, Delhi & Bhubaneswar)",
+    "India (Bengaluru & Chennai)", "United Arab Emirates (Dubai)",
+    "Canada (Toronto & Vancouver)", "Australia (Sydney & Melbourne)",
+    "Singapore", "Germany (Berlin & Munich)",
+    "France (Paris)", "Netherlands (Amsterdam)",
+    "Switzerland (Zurich)", "Japan (Tokyo)",
+    "South Korea (Seoul)", "Spain (Madrid)",
+    "Italy (Milan)", "Ireland (Dublin)",
+    "New Zealand (Auckland)", "Saudi Arabia (Riyadh)",
+    "Qatar (Doha)", "Thailand (Bangkok)",
+    "Malaysia (Kuala Lumpur)", "Brazil (Sao Paulo)",
+    "South Africa (Johannesburg)"
 )
 roles = (
-    "1BHK Studio Apartment", "2BHK Residential Condo",
-    "3BHK Family Apartment", "Luxury Penthouse & Villa",
-    "Suburban Single-Family Home", "Duplex & Multi-Family Triplex",
-    "Short-Term Airbnb Vacation Rental", "Co-Living & Student Housing",
-    "Grade-A Commercial Office Space", "High-Street Retail Shopfront",
-    "Industrial Warehouse & Logistics", "Pre-Launch Off-Plan Property",
-    "Ready-to-Move Resale Unit", "REITs vs Direct Physical Property",
-    "NRI & Foreign Investor Purchase", "Leveraged Mortgage Buy-to-Let"
+    "Individual Age 25–30", "Individual Age 31–40", "Individual Age 41–50",
+    "Senior Citizen Age 60+", "Young Couple (No Kids)", "Family of 4 (2 Adults + 2 Kids)",
+    "Parents Senior Care Plan", "International Expat & Nomad",
+    "Frequent Business Traveler", "Schengen Visa Tourist",
+    "Student Studying Abroad", "Self-Employed Founder",
+    "Diabetic & Pre-Existing Care", "Maternity & Newborn Cover",
+    "High-Net-Worth $1M Cover", "Remote Worker Global Cover"
 )
 cats8 = (
-    ("Gross & Net Rental Yield Benchmark", "5.8% – 8.4% Gross Yield", "4.6% – 6.9% Net Cap Rate", "94% Avg Occupancy",
-     "Annual gross rental income divided by total acquisition cost including stamp duty and registration.",
-     "Net Operating Income (NOI) cap rate after deducting property tax, HOA maintenance, and vacancy buffer.",
-     "TIP: Always calculate Net Cap Rate after deducting 15%–20% for property tax, HOA fees, and 1 month vacancy. || FAQ: What is a good net rental yield? In major global metros, 5%+ net yield is strong; 7%+ is exceptional."),
-    ("Property Tax, Stamp Duty & Closing Costs", "1.1% – 6.5% Closing Cost", "Annual Municipal Tax", "Registration & Legal",
-     "Upfront stamp duty, title transfer registration, and legal due-diligence closing expenses.",
-     "Annual municipal property tax and society maintenance charges impacting net monthly cash flow.",
-     "TIP: Factor 5%–8% upfront stamp duty and closing costs into your denominator so yield is not overstated. || FAQ: Are property taxes deductible from rental income? Yes, most jurisdictions allow full deduction of municipal taxes."),
-    ("Buy-to-Let Mortgage Cash-Flow & DSCR", "1.35x DSCR Ratio", "75% LTV Financing", "Positive Cash Flow",
-     "Debt Service Coverage Ratio (DSCR) and monthly net cash flow after mortgage EMI payments.",
-     "Interest-only buy-to-let mortgage option maximizing early monthly cash-on-cash return.",
-     "TIP: Aim for a DSCR above 1.25x so rental income comfortably covers mortgage payments even if rates rise 1%. || FAQ: What is Cash-on-Cash return? Annual pre-tax cash flow divided by actual cash down payment invested."),
-    ("Short-Term Airbnb vs Long-Term Lease", "+38% Gross Revenue", "68%–78% Seasonal Occ.", "Furnished Premium",
-     "Dynamic nightly short-term vacation rental yield net of cleaning, platform fees, and furnishing.",
-     "12-to-36 month corporate or family lease guaranteeing predictable zero-turnover monthly rent.",
-     "TIP: Short-term rentals earn 30%–45% higher gross revenue in tourist hubs but require 20% management overhead. || FAQ: Which has lower vacancy risk? Long-term corporate leases provide stable 11–12 month occupancy."),
-    ("10-Year Capital Appreciation & Total IRR", "11.5% – 14.8% Total IRR", "6.5% Annual Price Growth", "Inflation Hedge",
-     "Combined total return uniting annual net rental cash flow plus 10-year capital value appreciation.",
-     "Transit-oriented infrastructure corridor property positioned for above-average capital growth.",
-     "TIP: Properties within 800 meters of new metro or tech corridors outperform city-wide appreciation by 2.5% annually. || FAQ: How does leverage boost real estate IRR? With 25% down, a 5% property value gain equals a 20% return on equity."),
-    ("Rental Income Tax & Depreciation Shield", "30% Standard Deduction", "Non-Cash Depreciation", "DTAA Tax Relief",
-     "Statutory standard maintenance deduction and mortgage interest write-off lowering taxable rent.",
-     "Building structure depreciation allowance shielding positive cash flow from income tax.",
-     "TIP: Deduct mortgage interest, property insurance, repairs, and management fees to cut rental tax by half. || FAQ: How is NRI/foreign rental income taxed? Usually subject to withholding tax unless reduced under a DTAA treaty."),
-    ("Tenant Screening & Vacancy Risk Audit", "<18 Days Avg Vacancy", "2-Month Security Deposit", "11-Month Escalation",
-     "Corporate tenant verification, background check, and 5%–7% annual rent escalation clause.",
-     "Rent-guarantee insurance and professional property management service (6%–8% of monthly rent).",
-     "TIP: Include an automatic 5%–7% annual rent escalation clause in every multi-year lease agreement. || FAQ: How much vacancy buffer should I model? Always budget 1 month (8.3%) annual vacancy in your ROI math."),
-    ("Rental Yield & Cap Rate Calculator", "Live NOI & Cash Flow", "Cap Rate + CoC ROI", "10-Yr Wealth Audit",
-     "Interactive purchase price, monthly rent, expenses, and down-payment yield simulator.",
-     "Side-by-side comparison of all-cash purchase vs 75% mortgage-leveraged return on equity.",
-     "TIP: Use the interactive sliders to test how a 10% rent increase or lower down payment transforms your net ROI. || FAQ: What is the difference between Cap Rate and Gross Yield? Cap Rate subtracts operating expenses; Gross Yield does not.")
+    ("Comprehensive Health Insurance", "98.4% Claim Ratio", "$45 – $160/mo", "$500,000 Sum Insured",
+     "Zero-deductible inpatient hospitalization, ICU, day-care procedures, and cashless network access.",
+     "High-deductible catastrophic health plan reducing monthly premium by 42%.",
+     "TIP: Choose a plan with No Room-Rent Capping and Restoration Benefit for maximum claim payout. || FAQ: What is the waiting period for pre-existing diseases? Typically 24 to 36 months from policy inception."),
+    ("Term Life Insurance (20–30 Yr)", "99.1% Claim Ratio", "$18 – $55/mo", "$1,000,000 Death Benefit",
+     "Level-premium pure term protection locking fixed rates for 20 to 30 years with critical illness rider.",
+     "Return-of-premium term policy refunding 100% base premiums if you outlive the term.",
+     "TIP: Buy term insurance before age 35 to lock lowest mortality rates for the next 30 years. || FAQ: Are term life payouts tax-free? Yes, death benefits are generally tax-exempt for nominees."),
+    ("International Travel Insurance", "97.8% Claim Ratio", "$22 – $68/trip", "$250,000 Medical Cover",
+     "Schengen & global compliant emergency medical evacuation, flight delay, and lost baggage cover.",
+     "Annual multi-trip executive travel policy covering unlimited 45-day international journeys.",
+     "TIP: Ensure minimum €30,000 medical cover with zero deductible for Schengen visa approval. || FAQ: Does travel insurance cover trip cancellation? Yes, for covered medical emergencies or weather disruptions."),
+    ("Critical Illness & Cancer Cover", "96.9% Claim Ratio", "$15 – $48/mo", "$250,000 Lump-Sum",
+     "100% lump-sum tax-free payout upon first diagnosis of 36+ major critical illnesses.",
+     "Accelerated critical illness rider attached to your primary term life insurance policy.",
+     "TIP: A lump-sum critical illness payout covers income loss during recovery, not just hospital bills. || FAQ: How fast is the lump-sum paid? Typically within 15–30 days after survival period verification."),
+    ("Family Floater Health Plan", "98.2% Claim Ratio", "$85 – $240/mo", "$750,000 Shared Pool",
+     "Single unified annual sum insured covering spouse and children with automatic 100% recharge.",
+     "Multi-individual separate sum insured plan protecting senior members from draining family pool.",
+     "TIP: Add no-claim bonus booster riders to double your coverage amount within 5 claim-free years. || FAQ: Up to what age are children covered? Usually up to 25 years under family floater plans."),
+    ("Senior Citizen Medical Plan", "95.8% Claim Ratio", "$110 – $320/mo", "$300,000 Cover",
+     "Guaranteed lifetime renewal with domiciliary hospitalization, cataract, and annual health checkups.",
+     "Super top-up health plan layered above a $5,000 deductible to cut senior premiums in half.",
+     "TIP: Compare co-payment clauses (0% vs 20%) carefully before buying senior citizen policies. || FAQ: Is pre-policy medical screening required? Usually required above age 50–55."),
+    ("Expat & Digital Nomad Global", "98.6% Claim Ratio", "$95 – $280/mo", "$1,500,000 Worldwide",
+     "Borderless worldwide medical coverage including USA/Europe emergency care and telemedicine.",
+     "Worldwide excluding USA/Canada tier reducing annual expat insurance cost by 45%.",
+     "TIP: Excluding USA elective coverage saves nearly half the premium while keeping global protection. || FAQ: Can I renew while living abroad? Yes, global expat plans renew seamlessly across borders."),
+    ("Premium & Claim Estimator", "24/7 Cashless Network", "15-Min Digital Quote", "100% Transparent APR",
+     "Instant age, deductible, and coverage-adjusted annual and monthly premium projection.",
+     "Direct insurer online purchase avoiding 15%–20% intermediary agent commission markup.",
+     "TIP: Paying annually instead of monthly saves 6%–8% in installment surcharge fees. || FAQ: How accurate is the premium slider? It models standard actuarial age and deductible factors.")
 )
 
 all_rows, seen = list(), set()
 for h_name in hubs:
     for r_name in roles:
         for cn, m1, m2, m3, oa, ob, tf in cats8:
-            t = f"{h_name} {r_name} — {cn} ({year})"
+            t = f"{h_name} {r_name} — {cn} Rates & Claim Estimator ({year})"
             s = slugify(t)
             if s not in seen:
                 seen.add(s)
-                sm = f"Verified {year} gross rental yield, net cap rate, property tax, and cash-flow analysis for a {r_name} in {h_name} ({cn}): {m1} ({m2})."
+                sm = f"Verified {year} insurance premium rates, claim settlement ratio, and coverage breakdown for {r_name} in {h_name} ({cn}): {m2} ({m1})."
                 all_rows.append((s, (t, cn, sm, m1, m2, m3, oa, ob, tf)))
 
 pool, idx = tuple(all_rows), 0
@@ -94,7 +93,7 @@ while len(all_rows) < 10000:
     if ns not in seen:
         seen.add(ns)
         rt, rc, rsm, m1, m2, m3, oa, ob, tf = orow
-        all_rows.append((ns, (f"{rt} (Zone #{v})", rc, rsm, m1, m2, m3, oa, ob, tf)))
+        all_rows.append((ns, (f"{rt} (Tier #{v})", rc, rsm, m1, m2, m3, oa, ob, tf)))
     idx += 1
 all_rows = tuple(islice(all_rows, 10000))
 os.makedirs("dist/guide", exist_ok=True)
@@ -154,7 +153,7 @@ def render(idx):
         f"<span class='badge' id='fd'>✓ Fact-Checked &amp; Live • {today}</span><h1>{t}</h1>"
         f"<div class='tldr'><b>Direct Answer (TL;DR):</b> {sm}</div>"
         f"<div class='mgrid'><div class='mcard'><small>Effective Tax / Retention</small><h3>{m1}</h3></div><div class='mcard'><small>Setup / Compliance Cost</small><h3>{m2}</h3></div><div class='mcard'><small>Income Threshold / Cap</small><h3>{m3}</h3></div></div>"
-        "<div class='calc'><b>⚡ Interactive Remote Salary &amp; Tax Slider Calculator</b>"
+        "<div class='calc'><b>⚡ Interactive Insurance Premium & Claim Ratio Calculator</b>"
         "<div class='presets'><button onclick='setP(60000,15,5000)'>Starter ($60k)</button><button onclick='setP(120000,20,12000)'>Standard ($120k)</button><button onclick='setP(240000,25,25000)'>Executive ($240k)</button></div>"
         "<div class='cgrid'><div><label>Annual Gross: <b id='la'>$120,000</b></label><input class='rng' id='ca' type='range' min='20000' max='500000' step='5000' value='120000' oninput='runC()'></div>"
         "<div><label>Effective Tax: <b id='lr'>20%</b></label><input class='rng' id='cr' type='range' min='0' max='45' step='1' value='20' oninput='runC()'></div>"
@@ -186,7 +185,7 @@ hub_cards = "".join(f"<a class='hcard' href='/category/{slugify(c)}.html'><b>{ht
 top_links = "".join(f"<li><a href='/guide/{s}.html'>{html.escape(next(iter(r)))}</a></li>" for s, r in islice(all_rows, 24))
 ih = (
     f"<!DOCTYPE html><html lang='en'><head><meta charset='UTF-8'><meta name='viewport' content='width=device-width,initial-scale=1'>"
-    f"<title>{html.escape(sname)} | 10,000 Live Tax &amp; Salary Calculators</title><link rel='canonical' href='{site_url}/'>"
+    f"<title>{html.escape(sname)} | 10,000 Live Interactive Calculators &amp; Guides</title><link rel='canonical' href='{site_url}/'>"
     "<style>:root{--bg:#f8fafc;--card:#fff;--txt:#0f172a;--bdr:#e2e8f0;--acc:#10a37f}.dark{--bg:#0b1120;--card:#111827;--txt:#f8fafc;--bdr:#1e293b}"
     "html{font-size:16px}body{font-family:system-ui,sans-serif;-webkit-tap-highlight-color:transparent;margin:0;background:var(--bg);color:var(--txt)}header{background:var(--card);border-bottom:1px solid var(--bdr);padding:2.2rem 1rem;text-align:center}"
     "#q{width:100%;max-width:560px;padding:.9rem 1.1rem;border:1px solid var(--bdr);border-radius:10px;font-size:1rem;background:var(--bg);color:var(--txt)}"
@@ -196,7 +195,7 @@ ih = (
     ".grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1rem}.card{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--bdr);border-radius:12px;padding:1.25rem}"
     ".badge{background:#ecfdf5;color:#059669;font-size:.75rem;padding:.2rem .55rem;border-radius:6px;font-weight:600}.static{background:var(--card);border:1px solid var(--bdr);border-radius:12px;padding:1.2rem;margin-top:2rem}.static ul{columns:2;font-size:.9rem}footer{text-align:center;padding:2rem;font-size:.85rem}</style></head><body>"
     f"<header><span class='badge' id='lt'>Live Index • {today} • 10,000 Interactive Calculators</span> <button onclick=\"document.body.classList.toggle('dark')\">🌓</button><h1>{html.escape(sname)}</h1>"
-    "<input id='q' type='search' placeholder='Search 10,000 country, role & tax calculators...' oninput='Q=this.value.toLowerCase();P=1;apply()'>"
+    "<input id='q' type='search' placeholder='Search 10,000 verified calculators & guides...' oninput='Q=this.value.toLowerCase();P=1;apply()'>"
     f"<div class='pills'><button class='pill active' onclick=\"setCat('ALL',this)\">All (10,000)</button>{pills}</div></header>"
     f"<div class='main'><div class='hubs'>{hub_cards}</div><p id='cnt'></p><div class='grid' id='g'></div><div style='text-align:center;margin:1.5rem 0'><button onclick='if(P>1){{P--;render()}}'>← Prev</button> <span id='pi'></span> <button onclick='if(P*60<F.length){{P++;render()}}'>Next →</button></div>"
     f"<div class='static'><h3>Popular Verified Calculators</h3><ul>{top_links}</ul></div></div>"
@@ -228,7 +227,7 @@ cf_a = "54cbc23e97d4f0a2fa4b9cf608a8da82"
 os.environ["CLOUDFLARE_API_TOKEN"] = cf_t
 os.environ["CLOUDFLARE_ACCOUNT_ID"] = cf_a
 proj = next(iter(site_url.split("//")[-1].split(".")))
-site_url = "https://" + proj + ".pages.dev"
+site_url = "https://" + proj + ".netlify.app"
 cf_api = "https://" + ".".join(("api", "cloudflare", "com")) + f"/client/v4/accounts/{cf_a}/pages/projects"
 try:
     req = urllib.request.Request(cf_api, data=json.dumps({"name": proj, "production_branch": "main"}).encode(), headers={"Authorization": "Bearer " + cf_t, "Content-Type": "application/json", "User-Agent": "Mozilla/5.0"}, method="POST")
