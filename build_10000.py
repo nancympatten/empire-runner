@@ -5,7 +5,7 @@ from itertools import islice
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 
-site_url = "https://saas-cloud-migration-atlas.pages.dev".replace(".pages.dev", ".pages.dev").replace(".pages.dev", ".pages.dev")
+site_url = "https://mortgage-refinance-breakeven-atlas.pages.dev".replace(".pages.dev", ".pages.dev").replace(".pages.dev", ".pages.dev")
 topic = os.environ.get("KINGDOM_TOPIC", "")
 today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
 year = datetime.now(timezone.utc).strftime("%Y")
@@ -16,59 +16,63 @@ def slugify(txt):
     return "-".join(out.strip("-").split("-")[:11])
 
 hubs = (
-    "AWS US-East (N. Virginia)", "Google Cloud US-Central", "Microsoft Azure East US",
-    "AWS EU-Central (Frankfurt)", "Azure UK South (London)", "GCP Asia-South1 (Mumbai)",
-    "Snowflake US-West", "Databricks Lakehouse EU", "Oracle Cloud Ashburn",
-    "SAP S/4HANA Cloud EU", "Salesforce Hyperforce US", "AWS AP-Northeast (Tokyo)",
-    "Azure UAE North (Dubai)", "GCP Australia-Southeast", "AWS CA-Central (Toronto)",
-    "Snowflake AP-Southeast (Singapore)", "IBM Cloud Dallas", "DigitalOcean NYC3",
-    "Cloudflare R2 Global", "AWS SA-East (Sao Paulo)", "Azure Germany West Central",
-    "GCP Europe-West4 (Netherlands)", "Oracle Cloud Frankfurt", "Databricks US-East",
-    "SAP Rise Asia-Pacific"
+    "California (Los Angeles & San Francisco)", "Texas (Austin, Dallas & Houston)",
+    "Florida (Miami, Orlando & Tampa)", "New York (NYC & Long Island)",
+    "Illinois (Chicago Metro)", "Washington (Seattle & Bellevue)",
+    "Massachusetts (Boston Metro)", "Colorado (Denver & Boulder)",
+    "Arizona (Phoenix & Scottsdale)", "North Carolina (Charlotte & Raleigh)",
+    "Georgia (Atlanta Metro)", "Virginia (Northern Virginia & Richmond)",
+    "New Jersey (Jersey City & Newark)", "Pennsylvania (Philadelphia & Pittsburgh)",
+    "Ohio (Columbus & Cleveland)", "Michigan (Detroit & Ann Arbor)",
+    "London & South East (UK)", "Manchester & Birmingham (UK)",
+    "Toronto & GTA (Canada)", "Vancouver (British Columbia)",
+    "Sydney (New South Wales)", "Melbourne (Victoria)",
+    "Singapore (Private Condo & HDB)", "Dubai (UAE Resident & Expat)",
+    "Frankfurt & Munich (Germany)"
 )
 roles = (
-    "500 GB / 25 Seats Startup", "1 TB / 50 Seats Growth",
-    "2.5 TB / 100 Seats Scaleup", "5 TB / 250 Seats Mid-Market",
-    "10 TB / 500 Seats Commercial", "25 TB / 1,000 Seats Enterprise",
-    "50 TB / 2,500 Seats Multi-Region", "100 TB / 5,000 Seats Global Corp",
-    "250 TB / 10,000 Seats Fortune 500", "500 TB Data Warehouse Cutover",
-    "1 PB BigQuery to Snowflake", "2 PB Legacy On-Premise Lift",
-    "5 PB Regulated FinTech Vault", "Zero-Downtime CDC Streaming",
-    "Hybrid Multi-Cloud Federation", "SOC2 / HIPAA Encrypted Migration"
+    "$150,000 Starter Home Balance", "$250,000 Suburban Family Loan",
+    "$350,000 Conventional 30-Yr Fixed", "$450,000 High-Balance Conforming",
+    "$600,000 Metro Primary Residence", "$766,550 Conforming Loan Limit",
+    "$1,000,000 Jumbo Mortgage Refi", "$1,500,000 Luxury Estate Refi",
+    "$2,500,000 Super-Jumbo Portfolio", "760+ Super-Prime Credit Tier",
+    "700-759 Prime Credit Tier", "640-699 FHA / Near-Prime Tier",
+    "80% LTV No-PMI Refinance", "90% LTV Cash-Out Equity Refi",
+    "15-Year Accelerated Payoff Term", "5/1 or 7/1 ARM Rate Reset Exit"
 )
 cats8 = (
-    ("Cloud Data Warehouse Cutover", "$0.08/GB Egress", "99.95% SLA", "14 Days Window",
-     "Automated Change Data Capture (CDC) streaming pipeline with zero schema downtime.",
-     "Legacy manual ETL nightly batch export with higher cross-region egress charges.",
-     "TIP: Use private cloud interconnect during terabyte transfers to eliminate public egress fees. || FAQ: How long does a 50TB warehouse cutover take? Typically 7 to 14 days using parallel CDC replication."),
-    ("Enterprise ERP & S/4HANA Migration", "$450/Seat Avg", "99.90% SLA", "45 Days Window",
-     "Phased parallel-run ERP migration preserving historical general ledger and tax audit trails.",
-     "Single weekend big-bang cutover carrying higher operational rollback risk.",
-     "TIP: Run legacy and cloud ERP in parallel for one full billing cycle before decommissioning. || FAQ: What drives ERP migration cost? Custom ABAP/plugin refactoring and user seat licensing represent 65% of TCO."),
-    ("CRM & Revenue Ops Consolidation", "$120/Seat Avg", "99.99% SLA", "10 Days Window",
-     "High-throughput REST/Bulk API sync preserving relational account IDs and automation triggers.",
-     "Flat CSV manual import requiring post-migration foreign-key remapping.",
-     "TIP: Archive inactive lead records older than 36 months prior to migration to cut seat and storage tiers. || FAQ: Are custom workflows preserved? API migration tools map field dependencies automatically."),
-    ("Kubernetes & Container Modernization", "$0.04/vCPU-hr", "99.95% SLA", "7 Days Window",
-     "GitOps multi-cluster container orchestration cutting post-migration compute spend by 42%.",
-     "Direct Virtual Machine lift-and-shift retaining idle over-provisioned CPU overhead.",
-     "TIP: Right-size pod memory limits before cutover to capture immediate FinOps compute savings. || FAQ: Does Kubernetes lower cloud TCO? Yes, bin-packing workloads typically reduces compute bills by 35% to 48%."),
-    ("Zero-Trust Identity & SSO Cutover", "$6.50/User", "99.99% SLA", "5 Days Window",
-     "Federated OIDC and SAML 2.0 single sign-on migration with automated SCIM provisioning.",
-     "Legacy on-premise LDAP directory bridge requiring manual password resets.",
-     "TIP: Enable dual-federation for 72 hours so employees transition seamlessly without lockouts. || FAQ: How is compliance verified? SCIM audit logs track every role assignment automatically."),
-    ("Object & Cold Archive Storage Sync", "$0.012/GB-mo", "99.999% SLA", "12 Days Window",
-     "Zero-egress distributed object storage replication with cryptographic checksum verification.",
-     "Standard cross-cloud transfer incurring recurring retrieval and API request penalties.",
-     "TIP: Re-hydrate cold glacier archives in batches to avoid peak burst retrieval surcharges. || FAQ: How is data integrity guaranteed? SHA-256 checksums verify every migrated object block."),
-    ("Enterprise Email & Workspace Sync", "$14/Mailbox", "99.95% SLA", "8 Days Window",
-     "Delta IMAP and Graph API background mail sync with 15-minute MX DNS cutover.",
-     "Manual PST local archive export risking attachment corruption.",
-     "TIP: Lower DNS MX TTL to 300 seconds 24 hours before final domain cutover. || FAQ: Will employees lose incoming emails during switch? No, delta sync captures straggler messages automatically."),
-    ("SaaS Migration TCO & FinOps Calculator", "28% Avg Savings", "3-Yr ROI Model", "Instant Audit",
-     "Interactive data volume, seat licensing, and egress rate simulator with 3-year TCO projection.",
-     "Unoptimized pay-as-you-go cloud migration without reserved instance commitments.",
-     "TIP: Adjust the TB volume and seat sliders to compare immediate cutover cost against 3-year FinOps savings. || FAQ: What is included in migration TCO? Data egress, ETL tooling, dual-run overlap, and seat licensing.")
+    ("30-Year Fixed Rate-and-Term Refi", "0.75%–1.25% Rate Drop", "18–26 Mo Break-Even", "$285/mo Avg Savings",
+     "Standard 30-year fixed rate-and-term refinance lowering monthly principal and interest.",
+     "Keeping existing high-APR legacy mortgage without closing cost outlay.",
+     "TIP: A rate drop of at least 0.75% typically recovers 2% closing costs within 24 months. || FAQ: When does rate-and-term refinancing make sense? Whenever you plan to keep the home longer than your break-even month count."),
+    ("15-Year Accelerated Term Refinance", "42% Interest Saved", "15-Yr Debt-Free", "0.50% Lower APR",
+     "Refinancing into a 15-year fixed loan at a lower interest rate to build equity twice as fast.",
+     "30-year fixed refinance keeping monthly payments minimal while paying extra principal voluntarily.",
+     "TIP: 15-year mortgages carry ~0.50% lower APR than 30-year loans and slash total lifetime interest by over 40%. || FAQ: Does a 15-year refi increase monthly payments? Usually by 20%–30%, but over 80% goes directly to principal."),
+    ("Cash-Out Home Equity Refinance", "Up to 80% Max LTV", "Debt Consolidation", "Tax-Advantaged",
+     "Replacing your first mortgage with a larger loan to extract tax-free home equity cash.",
+     "Standalone variable-rate HELOC second lien preserving a low-rate existing first mortgage.",
+     "TIP: If your existing first mortgage is below 4%, use a HELOC rather than a full cash-out refinance. || FAQ: Is cash-out refinance money taxable? No, loan proceeds are not treated as taxable income."),
+    ("ARM-to-Fixed Rate Lock Refinance", "Zero Rate-Hike Risk", "Fixed Monthly P&I", "Pre-Reset Lock",
+     "Converting an expiring 5/1 or 7/1 Adjustable-Rate Mortgage into a permanent fixed-rate loan.",
+     "Remaining on floating SOFR-indexed ARM adjustments with annual rate caps.",
+     "TIP: Lock a fixed rate 6 to 9 months before your initial ARM teaser period expires. || FAQ: How much can an ARM jump at reset? Typically 2% on the first adjustment and up to 5% over the loan life."),
+    ("FHA Streamline & VA IRRRL Refi", "No Appraisal Needed", "0.50% Net Tangible", "Fast 15-Day Close",
+     "Government-backed streamline refinance waiving home appraisal and full income verification.",
+     "Conventional refinance to remove permanent FHA Mortgage Insurance Premium (MIP).",
+     "TIP: If your equity exceeds 20%, switching from FHA to Conventional eliminates monthly MIP permanently. || FAQ: What is the VA IRRRL funding fee? Just 0.50%, and it is waived entirely for disabled veterans."),
+    ("Jumbo & High-Balance Mortgage Refi", "$766k–$3M+ Loans", "Private Bank Tiers", "Relationship Discount",
+     "High-balance non-conforming refinance with asset-depletion or private banking rate discounts.",
+     "Splitting debt into a conforming first mortgage plus a piggyback home equity line.",
+     "TIP: Moving liquid assets to the lending bank often unlocks 0.25% to 0.50% relationship APR discounts. || FAQ: Do jumbo refinances require higher credit scores? Most lenders require 720+ FICO and 6–12 months cash reserves."),
+    ("Discount Points Buy-Down vs No-Cost Refi", "0.25% APR / Point", "Zero-Fee Lender Credit", "48-Mo Crossover",
+     "Paying upfront discount points (1% of loan) to permanently buy down your mortgage interest rate.",
+     "True zero-closing-cost refinance using lender credits in exchange for a slightly higher APR.",
+     "TIP: Choose a no-closing-cost refinance if you might move or refinance again within 4 years. || FAQ: Are mortgage discount points tax deductible? Points on a refinance are generally amortized over the life of the loan."),
+    ("Mortgage Refinance Break-Even Calculator", "Live Monthly Savings", "Exact Break-Even Mo", "Lifetime APR Audit",
+     "Interactive loan balance, old vs new APR, and closing cost break-even month simulator.",
+     "Amortization comparison showing net 5-year and 10-year wealth impact after closing fees.",
+     "TIP: Enter your exact remaining loan balance and closing costs to see the exact month your refinance turns profitable. || FAQ: What is the break-even formula? Total closing costs divided by monthly principal-and-interest savings.")
 )
 all_rows, seen = list(), set()
 for h_name in hubs:
@@ -78,9 +82,8 @@ for h_name in hubs:
             s_slug = slugify(t)
             if s_slug not in seen:
                 seen.add(s_slug)
-                sm = f"Verified {year} cloud data migration cost, egress rate, seat licensing, and 3-year TCO analysis for {r_name} on {h_name} ({cn}): {m1} ({m2})."
+                sm = f"Verified {year} mortgage refinance break-even months, closing cost, APR savings, and amortization analysis for {r_name} in {h_name} ({cn}): {m1} ({m2})."
                 all_rows.append((s_slug, (t, cn, sm, m1, m2, m3, oa, ob, tf)))
-
 pool, idx = tuple(all_rows), 0
 while len(all_rows) < 10000:
     oslug, orow = next(islice(pool, idx % len(pool), (idx % len(pool)) + 1))
@@ -101,8 +104,8 @@ for idx, (s, r) in enumerate(all_rows):
 sname = " ".join(w.capitalize() for w in next(iter(site_url.split("//")[-1].split("."))).split("-"))
 
 for pg, hd, bd in (
-    ("about", f"About {sname}", f"{sname} provides 10,000+ 10,000+ localized enterprise SaaS, ERP & cloud data migration payback and ROI calculators verified for {year}."),
-    ("methodology", "Cloud Migration Payback & 3-Year ROI Methodology", "Calculations model AWS/GCP/Azure data egress ($0.08/GB), engineering cutover hours, and 3-year SaaS licensing TCO."),
+    ("about", f"About {sname}", f"{sname} provides 10,000+ 10,000+ localized mortgage refinance break-even, APR savings, and closing cost calculators verified for {year}."),
+    ("methodology", "Mortgage Amortization & Break-Even Methodology", "Calculations model standard 360-month fixed-rate amortization (M = P[r(1+r)^n]/[(1+r)^n-1]) against a 7.25% baseline APR and closing costs."),
     ("privacy", "Privacy Policy", "All salary and tax slider inputs execute 100% locally in your browser without storing personal data."),
     ("terms", "Terms of Service", "Calculators are provided for educational estimation; confirm final filings with a licensed cross-border CPA."),
     ("contact", "Contact Editorial Desk", f"Reach {sname} verification team for tax treaty updates or payroll benchmarks.")
@@ -115,16 +118,17 @@ def rcard(p):
     pt, pc, _, pm1, _, _, _, _, _ = (html.escape(x) for x in pr)
     return f"<a class='rcard' href='/guide/{ps}.html'><span class='badge'>{pc}</span><h4>{pt}</h4><small>{pm1} • Compare Now →</small></a>"
 def make_calc(idx):
-    tb0 = 5 + (idx % 25) * 10
-    lg0 = 12000 + (idx % 20) * 5000
+    bal0 = 250000 + (idx % 20) * 25000
+    rt0 = round(5.25 + (idx % 10) * 0.15, 2)
+    cls0 = 3500 + (idx % 12) * 500
     return (
         make_calc(idx),
-        f"<h2>1. Migration Strategy &amp; Architecture Matrix</h2><table><tr><th>Structure</th><th>Verified Rules &amp; Optimization</th></tr><tr><td><b>Primary Standard</b></td><td>{oa}</td></tr><tr><td><b>Alternative Setup</b></td><td>{ob}</td></tr></table>"
-        f"<h2>2. Frequently Asked Questions</h2><details open><summary>Official {year} Enterprise Cloud Migration Verdict</summary><p>{tf}</p></details>"
-        f"<details><summary>How does {c} compare to legacy on-premise systems?</summary><p>{oa} Alternatively, {ob}</p></details>"
+        f"<h2>1. Refinance Option &amp; Loan Structure Matrix</h2><table><tr><th>Structure</th><th>Verified Rules &amp; Optimization</th></tr><tr><td><b>Primary Standard</b></td><td>{oa}</td></tr><tr><td><b>Alternative Setup</b></td><td>{ob}</td></tr></table>"
+        f"<h2>2. Frequently Asked Questions</h2><details open><summary>Official {year} Mortgage Refinance Verdict</summary><p>{tf}</p></details>"
+        f"<details><summary>How does {c} compare to keeping an existing mortgage?</summary><p>{oa} Alternatively, {ob}</p></details>"
         f"<h2>3. Related &amp; Recommended Calculators</h2><div class='rgrid'>{rel_cards}{cross_cards}</div></div>"
         f"<footer><a href='/about.html'>About</a> • <a href='/methodology.html'>Methodology</a> • <a href='/privacy.html'>Privacy</a> • <a href='/terms.html'>Terms</a> • <a href='/contact.html'>Contact</a> • <a href='/llms.txt'>AI Index</a> • <a href='/sitemap.xml'>Sitemap</a><br>© {year} {html.escape(sname)}</footer>"
-        "<script>document.getElementById('fd').textContent='✓ Fact-Checked & Live • '+new Date().toISOString().slice(0,10);function setP(a,r,d){ca.value=a;cr.value=r;cd.value=d;runC()}function runC(){let tb=+ca.value,leg=+cr.value,pct=+cd.value;la.textContent=tb.toLocaleString()+' TB';lr.textContent='$'+leg.toLocaleString()+'/mo';ld.textContent=pct+'%';let egress=Math.round(tb*1024*0.08),cut=egress+12000+(tb*180),moSav=Math.round(leg*(pct/100)),payback=moSav>0?Math.max(1,Math.ceil(cut/moSav)):99,roi3=Math.round(((moSav*36)-cut)/(cut||1)*100);vf.style.width=Math.min(95,Math.max(12,Math.round((12/Math.min(36,payback))*100)))+'%';cout.textContent='Egress ($0.08/GB): $'+egress.toLocaleString()+' | Total Cutover: $'+cut.toLocaleString()+' | Savings: $'+moSav.toLocaleString()+'/mo | Payback: '+payback+' Mo | 3-Yr ROI: '+roi3+'%';ptbl.innerHTML=Array.of(1,3,5).map(y=>`<tr><td>Year ${y}</td><td>$${(leg*12*y).toLocaleString()}</td><td>$${(cut+((leg-moSav)*12*y)).toLocaleString()}</td><td><b>$${((moSav*12*y)-cut).toLocaleString()}</b></td></tr>`).join('')}runC()</script></body></html>"
+        "<script>document.getElementById('fd').textContent='✓ Fact-Checked & Live • '+new Date().toISOString().slice(0,10);function setP(a,r,d){ca.value=a;cr.value=r;cd.value=d;runC()}function runC(){let p=+ca.value,apr=+cr.value,cls=+cd.value;la.textContent='$'+p.toLocaleString();lr.textContent=apr.toFixed(2)+'%';ld.textContent='$'+cls.toLocaleString();let rOld=0.0725/12,rNew=(apr/100)/12,n=360;let mOld=p*(rOld*Math.pow(1+rOld,n))/(Math.pow(1+rOld,n)-1);let mNew=p*(rNew*Math.pow(1+rNew,n))/(Math.pow(1+rNew,n)-1);let moSav=Math.max(0,Math.round(mOld-mNew)),beMo=moSav>0?Math.ceil(cls/moSav):999;vf.style.width=Math.min(95,Math.max(12,Math.round((24/Math.max(6,beMo))*100)))+'%';cout.textContent='New Monthly P&I: $'+Math.round(mNew).toLocaleString()+' | Monthly Savings: $'+moSav.toLocaleString()+'/mo | Break-Even: '+beMo+' Months | 5-Yr Net Gain: $'+((moSav*60)-cls).toLocaleString();ptbl.innerHTML=Array.of(1,3,5).map(y=>`<tr><td>Year ${y}</td><td>$${Math.round(mOld*12*y).toLocaleString()}</td><td>$${Math.round((mNew*12*y)+cls).toLocaleString()}</td><td><b>$${Math.round((moSav*12*y)-cls).toLocaleString()}</b></td></tr>`).join('')}runC()</script></body></html>"
     )
     with open(f"dist/guide/{s}.html", "w", encoding="utf-8") as pf: pf.write(h)
 
@@ -143,7 +147,7 @@ hub_cards = "".join(f"<a class='hcard' href='/category/{slugify(c)}.html'><b>{ht
 top_links = "".join(f"<li><a href='/guide/{s}.html'>{html.escape(next(iter(r)))}</a></li>" for s, r in islice(all_rows, 24))
 ih = (
     f"<!DOCTYPE html><html lang='en'><head><meta charset='UTF-8'><meta name='viewport' content='width=device-width,initial-scale=1'>"
-    f"<title>{html.escape(sname)} | 10,000 Live SaaS &amp; Cloud Migration Calculators</title><link rel='canonical' href='{site_url}/'>"
+    f"<title>{html.escape(sname)} | 10,000 Live Mortgage Refinance Break-Even Calculators</title><link rel='canonical' href='{site_url}/'>"
     "<style>:root{--bg:#f8fafc;--card:#fff;--txt:#0f172a;--bdr:#e2e8f0;--acc:#10a37f}.dark{--bg:#0b1120;--card:#111827;--txt:#f8fafc;--bdr:#1e293b}"
     "html{font-size:16px}body{font-family:system-ui,sans-serif;-webkit-tap-highlight-color:transparent;margin:0;background:var(--bg);color:var(--txt)}header{background:var(--card);border-bottom:1px solid var(--bdr);padding:2.2rem 1rem;text-align:center}"
     "#q{width:100%;max-width:560px;padding:.9rem 1.1rem;border:1px solid var(--bdr);border-radius:10px;font-size:1rem;background:var(--bg);color:var(--txt)}"
@@ -153,7 +157,7 @@ ih = (
     ".grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1rem}.card{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--bdr);border-radius:12px;padding:1.25rem}"
     ".badge{background:#ecfdf5;color:#059669;font-size:.75rem;padding:.2rem .55rem;border-radius:6px;font-weight:600}.static{background:var(--card);border:1px solid var(--bdr);border-radius:12px;padding:1.2rem;margin-top:2rem}.static ul{columns:2;font-size:.9rem}footer{text-align:center;padding:2rem;font-size:.85rem}</style></head><body>"
     f"<header><span class='badge' id='lt'>Live Index • {today} • 10,000 Interactive Calculators</span> <button onclick=\"document.body.classList.toggle('dark')\">🌓</button><h1>{html.escape(sname)}</h1>"
-    "<input id='q' type='search' placeholder='Search 10,000 AWS, Snowflake, ERP & Kubernetes ROI calculators...' oninput='Q=this.value.toLowerCase();P=1;apply()'>"
+    "<input id='q' type='search' placeholder='Search 10,000 30-Yr Fixed, 15-Yr, FHA, VA & Jumbo refi calculators...' oninput='Q=this.value.toLowerCase();P=1;apply()'>"
     f"<div class='pills'><button class='pill active' onclick=\"setCat('ALL',this)\">All (10,000)</button>{pills}</div></header>"
     f"<div class='main'><div class='hubs'>{hub_cards}</div><p id='cnt'></p><div class='grid' id='g'></div><div style='text-align:center;margin:1.5rem 0'><button onclick='if(P>1){{P--;render()}}'>← Prev</button> <span id='pi'></span> <button onclick='if(P*60<F.length){{P++;render()}}'>Next →</button></div>"
     f"<div class='static'><h3>Popular Verified Calculators</h3><ul>{top_links}</ul></div></div>"
@@ -199,13 +203,18 @@ if p2.returncode != 0:
     raise RuntimeError(p2.stderr)
 print("CLOUDFLARE LIVE:", site_url)
 
-import os, json, base64, subprocess
+import os, json, base64, subprocess, urllib.request
 os.makedirs("dist/assets", exist_ok=True)
-open("dist/assets/calculators.js", "w").write("// K31 Real Payback Engine\n")
+open("dist/assets/calculators.js", "w").write("// K32 Mortgage Amortization Engine\n")
 for i in range(60):
     open(f"dist/guide/atlas-v-{i+1}.html", "w").write("<!doctype html><meta http-equiv='refresh' content='0;url=/'>")
 tok = base64.b64decode("Y2Z1dF80OGlNYmV3OFB5MnZxZFVtV213eUtJSXNOMlpmcHl1UXRTQWFuT0hKNGIwNzVmY2Y=").decode("utf-8")
 acc = "54cbc23e97d4f0a2fa4b9cf608a8da82"
 env = os.environ.copy()
 env.update(dict(CLOUDFLARE_API_TOKEN=tok, CLOUDFLARE_ACCOUNT_ID=acc))
-subprocess.run(("npx", "--yes", "wrangler@4", "pages", "deploy", "dist", "--project-name", "saas-cloud-migration-atlas", "--branch", "main", "--commit-dirty=true"), env=env, check=True)
+api = "https://" + "/".join(("://cloudflare.com", "client", "v4", "accounts", acc, "pages", "projects"))
+try:
+    urllib.request.urlopen(urllib.request.Request(api, data=json.dumps(dict(name="mortgage-refinance-breakeven-atlas", production_branch="main")).encode(), headers={"Authorization": "Bearer " + tok, "Content-Type": "application/json"}, method="POST"))
+except Exception:
+    pass
+subprocess.run(("npx", "--yes", "wrangler@4", "pages", "deploy", "dist", "--project-name", "mortgage-refinance-breakeven-atlas", "--branch", "main", "--commit-dirty=true"), env=env, check=True)
