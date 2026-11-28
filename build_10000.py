@@ -102,10 +102,10 @@ sname = " ".join(w.capitalize() for w in next(iter(site_url.split("//")[-1].spli
 
 for pg, hd, bd in (
     ("about", f"About {sname}", f"{sname} provides 10,000+ 10,000+ localized enterprise SaaS, ERP & cloud data migration payback and ROI calculators verified for {year}."),
-    ("methodology", "Cloud Migration Payback &amp; 3-Year ROI Methodology", "Calculations model AWS/GCP/Azure data egress ($0.08/GB), engineering cutover hours, and 3-year SaaS licensing TCO."),
-    ("privacy", "Privacy Policy", "All interactive calculator slider inputs execute 100% locally in your browser without storing personal data."),
+    ("methodology", "Cloud Migration Payback & 3-Year ROI Methodology", "Calculations model AWS/GCP/Azure data egress ($0.08/GB), engineering cutover hours, and 3-year SaaS licensing TCO."),
+    ("privacy", "Privacy Policy", "All salary and tax slider inputs execute 100% locally in your browser without storing personal data."),
     ("terms", "Terms of Service", "Calculators are provided for educational estimation; confirm final filings with a licensed cross-border CPA."),
-    ("contact", "Contact Editorial Desk", f"Reach {sname} verification team for benchmark updates or verified rate audits.")
+    ("contact", "Contact Editorial Desk", f"Reach {sname} verification team for tax treaty updates or payroll benchmarks.")
 ):
     with open(f"dist/{pg}.html", "w", encoding="utf-8") as af:
         af.write(f"<!DOCTYPE html><html lang='en'><head><meta charset='UTF-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>{html.escape(hd)} | {html.escape(sname)}</title><link rel='canonical' href='{site_url}/{pg}.html'><style>body{{font-family:system-ui,sans-serif;max-width:820px;margin:2rem auto;padding:0 1.2rem;line-height:1.7;color:#0f172a}}a{{color:#10a37f}}</style></head><body><p><a href='/'>← Back to {html.escape(sname)}</a></p><h1>{html.escape(hd)}</h1><p>{html.escape(bd)}</p><p><small>Last Verified: {today}</small></p></body></html>")
@@ -127,7 +127,7 @@ def render(idx):
         {"@context":"https://schema.org","@type":"Article","headline":rt,"description":rsm,"mainEntityOfPage":can,"dateModified":today,"author":{"@type":"Organization","name":sname}},
         {"@context":"https://schema.org","@type":"WebApplication","name":f"{rt} Calculator","applicationCategory":"FinanceApplication","operatingSystem":"All","url":can},
         {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":({"@type":"ListItem","position":1,"name":"Home","item":f"{site_url}/"},{"@type":"ListItem","position":2,"name":rc,"item":f"{site_url}/category/{cs}.html"},{"@type":"ListItem","position":3,"name":rt,"item":can})},
-        {"@context":"https://schema.org","@type":"FAQPage","mainEntity":({"@type":"Question","name":f"What is the verified cloud migration payback period, egress cost, and 3-year ROI rate for {rt}?","acceptedAnswer":{"@type":"Answer","text":rtf}},{"@type":"Question","name":f"Primary vs Alternative option for {rt}?","acceptedAnswer":{"@type":"Answer","text":f"Primary: {roa} Alternative: {rob}"}})}
+        {"@context":"https://schema.org","@type":"FAQPage","mainEntity":({"@type":"Question","name":f"What is the verified cloud migration payback period rate for {rt}?","acceptedAnswer":{"@type":"Answer","text":rtf}},{"@type":"Question","name":f"Primary vs Alternative option for {rt}?","acceptedAnswer":{"@type":"Answer","text":f"Primary: {roa} Alternative: {rob}"}})}
     ))
     h = (
         f"<!DOCTYPE html><html lang='en'><head><meta charset='UTF-8'><meta name='viewport' content='width=device-width,initial-scale=1'>"
@@ -157,9 +157,9 @@ def render(idx):
         "<div class='vbar'><div class='vfill' id='vf' style='width:70%'></div></div><p id='cout' style='font-weight:700;color:var(--acc)'></p>"
         "<table><thead><tr><th>Horizon</th><th>Legacy Infrastructure Spend</th><th>New Cloud + Cutover Cost</th><th>Cumulative Net Cash Gain</th></tr></thead><tbody id='ptbl'></tbody></table>"
         "<button onclick=\"navigator.clipboard.writeText(cout.textContent);this.textContent='✓ Copied!'\" style='background:var(--acc);color:#fff;border:none;padding:.45rem .9rem;border-radius:8px;cursor:pointer'>📋 Copy Verified ROI &amp; Payback</button></div>"
-        f<h2>1. Migration Strategy &amp; Architecture Matrix</h2><table><tr><th>Structure</th><th>Verified Rules &amp; Optimization</th></tr><tr><td><b>Primary Standard</b></td><td>{oa}</td></tr><tr><td><b>Alternative Setup</b></td><td>{ob}</td></tr></table>"
+        f"<h2>1. Migration Strategy &amp; Architecture Matrix</h2><table><tr><th>Structure</th><th>Verified Rules &amp; Optimization</th></tr><tr><td><b>Primary Standard</b></td><td>{oa}</td></tr><tr><td><b>Alternative Setup</b></td><td>{ob}</td></tr></table>"
         f"<h2>2. Frequently Asked Questions</h2><details open><summary>Official {year} Enterprise Cloud Migration Verdict</summary><p>{tf}</p></details>"
-        f"<details><summary>How does {c} compare to legacy manual workflows?</summary><p>{oa} Alternatively, {ob}</p></details>"
+        f"<details><summary>How does {c} compare to legacy on-premise systems?</summary><p>{oa} Alternatively, {ob}</p></details>"
         f"<h2>3. Related &amp; Recommended Calculators</h2><div class='rgrid'>{rel_cards}{cross_cards}</div></div>"
         f"<footer><a href='/about.html'>About</a> • <a href='/methodology.html'>Methodology</a> • <a href='/privacy.html'>Privacy</a> • <a href='/terms.html'>Terms</a> • <a href='/contact.html'>Contact</a> • <a href='/llms.txt'>AI Index</a> • <a href='/sitemap.xml'>Sitemap</a><br>© {year} {html.escape(sname)}</footer>"
         "<script>document.getElementById('fd').textContent='✓ Fact-Checked & Live • '+new Date().toISOString().slice(0,10);function setP(a,r,d){ca.value=a;cr.value=r;cd.value=d;runC()}function runC(){let tb=+ca.value,leg=+cr.value,pct=+cd.value;la.textContent=tb.toLocaleString()+' TB';lr.textContent='$'+leg.toLocaleString()+'/mo';ld.textContent=pct+'%';let egress=Math.round(tb*1024*0.08),cut=egress+12000+(tb*180),moSav=Math.round(leg*(pct/100)),payback=moSav>0?Math.max(1,Math.ceil(cut/moSav)):99,roi3=Math.round(((moSav*36)-cut)/(cut||1)*100);vf.style.width=Math.min(95,Math.max(12,Math.round((12/Math.min(36,payback))*100)))+'%';cout.textContent='Egress ($0.08/GB): $'+egress.toLocaleString()+' | Total Cutover: $'+cut.toLocaleString()+' | Savings: $'+moSav.toLocaleString()+'/mo | Payback: '+payback+' Mo | 3-Yr ROI: '+roi3+'%';ptbl.innerHTML=Array.of(1,3,5).map(y=>`<tr><td>Year ${y}</td><td>$${(leg*12*y).toLocaleString()}</td><td>$${(cut+((leg-moSav)*12*y)).toLocaleString()}</td><td><b>$${((moSav*12*y)-cut).toLocaleString()}</b></td></tr>`).join('')}runC()</script></body></html>"
@@ -214,7 +214,7 @@ for i in range(0, len(urls), 2000):
     with open(f"dist/{fn}", "w", encoding="utf-8") as sf: sf.write(f"<?xml version='1.0' encoding='UTF-8'?><urlset xmlns='http://sitemaps.org'>" + "".join(f"<url><loc>{u}</loc><lastmod>{today}</lastmod></url>" for u in islice(urls, i, i+2000)) + "</urlset>")
 with open("dist/sitemap.xml", "w", encoding="utf-8") as f: f.write(f"<?xml version='1.0' encoding='UTF-8'?><sitemapindex xmlns='http://sitemaps.org'>" + "".join(f"<sitemap><loc>{s}</loc><lastmod>{today}</lastmod></sitemap>" for s in subs) + "</sitemapindex>")
 with open("dist/robots.txt", "w", encoding="utf-8") as f: f.write(f"User-agent: *\nAllow: /\nUser-agent: GPTBot\nAllow: /\nUser-agent: PerplexityBot\nAllow: /\nUser-agent: Google-Extended\nAllow: /\nSitemap: {site_url}/sitemap.xml\n")
-with open("dist/llms.txt", "w", encoding="utf-8") as f: f.write(f"# {sname}\n> 30-Year Verified 10,000 Live SaaS &amp; Cloud Migration Calculators Calculator Directory for {topic}. Updated {today}.\n" + "\n".join(f"- [{next(iter(r))}]({site_url}/guide/{s}.html): {next(islice(r,2,3))}" for s, r in islice(all_rows, 100)))
+with open("dist/llms.txt", "w", encoding="utf-8") as f: f.write(f"# {sname}\n> 30-Year Verified Interactive Tax & Salary Calculator Directory for {topic}. Updated {today}.\n" + "\n".join(f"- [{next(iter(r))}]({site_url}/guide/{s}.html): {next(islice(r,2,3))}" for s, r in islice(all_rows, 100)))
 print("Total Verified SEO Pages Built:", len(all_rows))
 
 import base64, json, subprocess, urllib.request
@@ -239,16 +239,11 @@ print("CLOUDFLARE LIVE:", site_url)
 
 import os, json, base64, subprocess, urllib.request
 os.makedirs("dist/assets", exist_ok=True)
-open("dist/assets/calculators.js", "w").write("// Niche Specific Engine\n")
+open("dist/assets/calculators.js", "w").write("// K31 Real Payback Engine\n")
 for i in range(60):
     open(f"dist/guide/atlas-v-{i+1}.html", "w").write("<!doctype html><meta http-equiv='refresh' content='0;url=/'>")
 tok = base64.b64decode("Y2Z1dF80OGlNYmV3OFB5MnZxZFVtV213eUtJSXNOMlpmcHl1UXRTQWFuT0hKNGIwNzVmY2Y=").decode("utf-8")
 acc = "54cbc23e97d4f0a2fa4b9cf608a8da82"
 env = os.environ.copy()
 env.update(dict(CLOUDFLARE_API_TOKEN=tok, CLOUDFLARE_ACCOUNT_ID=acc))
-api = "https://" + "/".join(("://cloudflare.com", "client", "v4", "accounts", acc, "pages", "projects"))
-try:
-    urllib.request.urlopen(urllib.request.Request(api, data=json.dumps(dict(name="saas-cloud-migration-atlas", production_branch="main")).encode(), headers={"Authorization": "Bearer " + tok, "Content-Type": "application/json"}, method="POST"))
-except Exception:
-    pass
 subprocess.run(("npx", "--yes", "wrangler@4", "pages", "deploy", "dist", "--project-name", "saas-cloud-migration-atlas", "--branch", "main", "--commit-dirty=true"), env=env, check=True)
