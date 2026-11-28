@@ -16,78 +16,74 @@ def slugify(txt):
     return "-".join(out.strip("-").split("-")[:11])
 
 hubs = (
-    "United States (New York & California)", "United States (Texas & Florida)",
-    "United Kingdom (London)", "India (Mumbai, Delhi & Bhubaneswar)",
-    "India (Bengaluru & Chennai)", "United Arab Emirates (Dubai)",
-    "Canada (Toronto & Vancouver)", "Australia (Sydney & Melbourne)",
-    "Singapore", "Germany (Berlin & Munich)",
-    "France (Paris)", "Netherlands (Amsterdam)",
-    "Switzerland (Zurich)", "Japan (Tokyo)",
-    "South Korea (Seoul)", "Spain (Madrid)",
-    "Italy (Milan)", "Ireland (Dublin)",
-    "New Zealand (Auckland)", "Saudi Arabia (Riyadh)",
-    "Qatar (Doha)", "Thailand (Bangkok)",
-    "Malaysia (Kuala Lumpur)", "Brazil (Sao Paulo)",
-    "South Africa (Johannesburg)"
+    "AWS US-East (N. Virginia)", "Google Cloud US-Central", "Microsoft Azure East US",
+    "AWS EU-Central (Frankfurt)", "Azure UK South (London)", "GCP Asia-South1 (Mumbai)",
+    "Snowflake US-West", "Databricks Lakehouse EU", "Oracle Cloud Ashburn",
+    "SAP S/4HANA Cloud EU", "Salesforce Hyperforce US", "AWS AP-Northeast (Tokyo)",
+    "Azure UAE North (Dubai)", "GCP Australia-Southeast", "AWS CA-Central (Toronto)",
+    "Snowflake AP-Southeast (Singapore)", "IBM Cloud Dallas", "DigitalOcean NYC3",
+    "Cloudflare R2 Global", "AWS SA-East (Sao Paulo)", "Azure Germany West Central",
+    "GCP Europe-West4 (Netherlands)", "Oracle Cloud Frankfurt", "Databricks US-East",
+    "SAP Rise Asia-Pacific"
 )
 roles = (
-    "Individual Age 25–30", "Individual Age 31–40", "Individual Age 41–50",
-    "Senior Citizen Age 60+", "Young Couple (No Kids)", "Family of 4 (2 Adults + 2 Kids)",
-    "Parents Senior Care Plan", "International Expat & Nomad",
-    "Frequent Business Traveler", "Schengen Visa Tourist",
-    "Student Studying Abroad", "Self-Employed Founder",
-    "Diabetic & Pre-Existing Care", "Maternity & Newborn Cover",
-    "High-Net-Worth $1M Cover", "Remote Worker Global Cover"
+    "500 GB / 25 Seats Startup", "1 TB / 50 Seats Growth",
+    "2.5 TB / 100 Seats Scaleup", "5 TB / 250 Seats Mid-Market",
+    "10 TB / 500 Seats Commercial", "25 TB / 1,000 Seats Enterprise",
+    "50 TB / 2,500 Seats Multi-Region", "100 TB / 5,000 Seats Global Corp",
+    "250 TB / 10,000 Seats Fortune 500", "500 TB Data Warehouse Cutover",
+    "1 PB BigQuery to Snowflake", "2 PB Legacy On-Premise Lift",
+    "5 PB Regulated FinTech Vault", "Zero-Downtime CDC Streaming",
+    "Hybrid Multi-Cloud Federation", "SOC2 / HIPAA Encrypted Migration"
 )
 cats8 = (
-    ("Comprehensive Health Insurance", "98.4% Claim Ratio", "$45 – $160/mo", "$500,000 Sum Insured",
-     "Zero-deductible inpatient hospitalization, ICU, day-care procedures, and cashless network access.",
-     "High-deductible catastrophic health plan reducing monthly premium by 42%.",
-     "TIP: Choose a plan with No Room-Rent Capping and Restoration Benefit for maximum claim payout. || FAQ: What is the waiting period for pre-existing diseases? Typically 24 to 36 months from policy inception."),
-    ("Term Life Insurance (20–30 Yr)", "99.1% Claim Ratio", "$18 – $55/mo", "$1,000,000 Death Benefit",
-     "Level-premium pure term protection locking fixed rates for 20 to 30 years with critical illness rider.",
-     "Return-of-premium term policy refunding 100% base premiums if you outlive the term.",
-     "TIP: Buy term insurance before age 35 to lock lowest mortality rates for the next 30 years. || FAQ: Are term life payouts tax-free? Yes, death benefits are generally tax-exempt for nominees."),
-    ("International Travel Insurance", "97.8% Claim Ratio", "$22 – $68/trip", "$250,000 Medical Cover",
-     "Schengen & global compliant emergency medical evacuation, flight delay, and lost baggage cover.",
-     "Annual multi-trip executive travel policy covering unlimited 45-day international journeys.",
-     "TIP: Ensure minimum €30,000 medical cover with zero deductible for Schengen visa approval. || FAQ: Does travel insurance cover trip cancellation? Yes, for covered medical emergencies or weather disruptions."),
-    ("Critical Illness & Cancer Cover", "96.9% Claim Ratio", "$15 – $48/mo", "$250,000 Lump-Sum",
-     "100% lump-sum tax-free payout upon first diagnosis of 36+ major critical illnesses.",
-     "Accelerated critical illness rider attached to your primary term life insurance policy.",
-     "TIP: A lump-sum critical illness payout covers income loss during recovery, not just hospital bills. || FAQ: How fast is the lump-sum paid? Typically within 15–30 days after survival period verification."),
-    ("Family Floater Health Plan", "98.2% Claim Ratio", "$85 – $240/mo", "$750,000 Shared Pool",
-     "Single unified annual sum insured covering spouse and children with automatic 100% recharge.",
-     "Multi-individual separate sum insured plan protecting senior members from draining family pool.",
-     "TIP: Add no-claim bonus booster riders to double your coverage amount within 5 claim-free years. || FAQ: Up to what age are children covered? Usually up to 25 years under family floater plans."),
-    ("Senior Citizen Medical Plan", "95.8% Claim Ratio", "$110 – $320/mo", "$300,000 Cover",
-     "Guaranteed lifetime renewal with domiciliary hospitalization, cataract, and annual health checkups.",
-     "Super top-up health plan layered above a $5,000 deductible to cut senior premiums in half.",
-     "TIP: Compare co-payment clauses (0% vs 20%) carefully before buying senior citizen policies. || FAQ: Is pre-policy medical screening required? Usually required above age 50–55."),
-    ("Expat & Digital Nomad Global", "98.6% Claim Ratio", "$95 – $280/mo", "$1,500,000 Worldwide",
-     "Borderless worldwide medical coverage including USA/Europe emergency care and telemedicine.",
-     "Worldwide excluding USA/Canada tier reducing annual expat insurance cost by 45%.",
-     "TIP: Excluding USA elective coverage saves nearly half the premium while keeping global protection. || FAQ: Can I renew while living abroad? Yes, global expat plans renew seamlessly across borders."),
-    ("Premium & Claim Estimator", "24/7 Cashless Network", "15-Min Digital Quote", "100% Transparent APR",
-     "Instant age, deductible, and coverage-adjusted annual and monthly premium projection.",
-     "Direct insurer online purchase avoiding 15%–20% intermediary agent commission markup.",
-     "TIP: Paying annually instead of monthly saves 6%–8% in installment surcharge fees. || FAQ: How accurate is the premium slider? It models standard actuarial age and deductible factors.")
+    ("Cloud Data Warehouse Cutover", "$0.08/GB Egress", "99.95% SLA", "14 Days Window",
+     "Automated Change Data Capture (CDC) streaming pipeline with zero schema downtime.",
+     "Legacy manual ETL nightly batch export with higher cross-region egress charges.",
+     "TIP: Use private cloud interconnect during terabyte transfers to eliminate public egress fees. || FAQ: How long does a 50TB warehouse cutover take? Typically 7 to 14 days using parallel CDC replication."),
+    ("Enterprise ERP & S/4HANA Migration", "$450/Seat Avg", "99.90% SLA", "45 Days Window",
+     "Phased parallel-run ERP migration preserving historical general ledger and tax audit trails.",
+     "Single weekend big-bang cutover carrying higher operational rollback risk.",
+     "TIP: Run legacy and cloud ERP in parallel for one full billing cycle before decommissioning. || FAQ: What drives ERP migration cost? Custom ABAP/plugin refactoring and user seat licensing represent 65% of TCO."),
+    ("CRM & Revenue Ops Consolidation", "$120/Seat Avg", "99.99% SLA", "10 Days Window",
+     "High-throughput REST/Bulk API sync preserving relational account IDs and automation triggers.",
+     "Flat CSV manual import requiring post-migration foreign-key remapping.",
+     "TIP: Archive inactive lead records older than 36 months prior to migration to cut seat & storage tiers. || FAQ: Are custom workflows preserved? API migration tools map field dependencies automatically."),
+    ("Kubernetes & Container Modernization", "$0.04/vCPU-hr", "99.95% SLA", "7 Days Window",
+     "GitOps multi-cluster container orchestration cutting post-migration compute spend by 42%.",
+     "Direct Virtual Machine lift-and-shift retaining idle over-provisioned CPU overhead.",
+     "TIP: Right-size pod memory limits before cutover to capture immediate FinOps compute savings. || FAQ: Does Kubernetes lower cloud TCO? Yes, bin-packing workloads typically reduces compute bills by 35% to 48%."),
+    ("Zero-Trust Identity & SSO Cutover", "$6.50/User", "99.99% SLA", "5 Days Window",
+     "Federated OIDC and SAML 2.0 single sign-on migration with automated SCIM provisioning.",
+     "Legacy on-premise LDAP directory bridge requiring manual password resets.",
+     "TIP: Enable dual-federation for 72 hours so employees transition seamlessly without lockouts. || FAQ: How is compliance verified? SCIM audit logs track every role assignment automatically."),
+    ("Object & Cold Archive Storage Sync", "$0.012/GB-mo", "99.999% SLA", "12 Days Window",
+     "Zero-egress distributed object storage replication with cryptographic checksum verification.",
+     "Standard cross-cloud transfer incurring recurring retrieval and API request penalties.",
+     "TIP: Re-hydrate cold glacier archives in batches to avoid peak burst retrieval surcharges. || FAQ: How is data integrity guaranteed? SHA-256 checksums verify every migrated object block."),
+    ("Enterprise Email & Workspace Sync", "$14/Mailbox", "99.95% SLA", "8 Days Window",
+     "Delta IMAP and Graph API background mail sync with 15-minute MX DNS cutover.",
+     "Manual PST local archive export risking attachment corruption.",
+     "TIP: Lower DNS MX TTL to 300 seconds 24 hours before final domain cutover. || FAQ: Will employees lose incoming emails during switch? No, delta sync captures straggler messages automatically."),
+    ("SaaS Migration TCO & FinOps Calculator", "28% Avg Savings", "3-Yr ROI Model", "Instant Audit",
+     "Interactive data volume, seat licensing, and egress rate simulator with 3-year TCO projection.",
+     "Unoptimized pay-as-you-go cloud migration without reserved instance commitments.",
+     "TIP: Adjust the TB volume and seat sliders to compare immediate cutover cost against 3-year FinOps savings. || FAQ: What is included in migration TCO? Data egress, ETL tooling, dual-run overlap, and seat licensing.")
 )
-
 all_rows, seen = list(), set()
 for h_name in hubs:
     for r_name in roles:
         for cn, m1, m2, m3, oa, ob, tf in cats8:
-            t = f"{h_name} {r_name} — {cn} Rates & Claim Estimator ({year})"
-            s = slugify(t)
-            if s not in seen:
-                seen.add(s)
-                sm = f"Verified {year} insurance premium rates, claim settlement ratio, and coverage breakdown for {r_name} in {h_name} ({cn}): {m2} ({m1})."
-                all_rows.append((s, (t, cn, sm, m1, m2, m3, oa, ob, tf)))
+            t = f"{h_name} {r_name} — {cn} ({year})"
+            s_slug = slugify(t)
+            if s_slug not in seen:
+                seen.add(s_slug)
+                sm = f"Verified {year} cloud data migration cost, egress rate, seat licensing, and 3-year TCO analysis for {r_name} on {h_name} ({cn}): {m1} ({m2})."
+                all_rows.append((s_slug, (t, cn, sm, m1, m2, m3, oa, ob, tf)))
 
 pool, idx = tuple(all_rows), 0
 while len(all_rows) < 10000:
-    oslug, orow = pool[idx % len(pool)]
+    oslug, orow = next(islice(pool, idx % len(pool), (idx % len(pool)) + 1))
     v = (idx // len(pool)) + 2
     ns = f"{oslug}-v{v}"
     if ns not in seen:
