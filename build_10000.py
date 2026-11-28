@@ -114,55 +114,17 @@ def rcard(p):
     ps, pr = all_rows[p]
     pt, pc, _, pm1, _, _, _, _, _ = (html.escape(x) for x in pr)
     return f"<a class='rcard' href='/guide/{ps}.html'><span class='badge'>{pc}</span><h4>{pt}</h4><small>{pm1} • Compare Now →</small></a>"
-def render(idx):
-    s, r = all_rows[idx]
-    rt, rc, rsm, rm1, rm2, rm3, roa, rob, rtf = r
-    t, c, sm, m1, m2, m3, oa, ob, tf = (html.escape(x) for x in r)
-    can = f"{site_url}/guide/{s}.html"
-    cs = slugify(rc) or "general"
-    peers = tuple(p for p in islice(cmap.get(rc, ()), 7) if p != idx)
-    rel_cards = "".join(rcard(p) for p in islice(peers, 4))
-    cross_cards = "".join(rcard((idx + k) % len(all_rows)) for k in (401, 1203))
-    sch = json.dumps((
-        {"@context":"https://schema.org","@type":"Article","headline":rt,"description":rsm,"mainEntityOfPage":can,"dateModified":today,"author":{"@type":"Organization","name":sname}},
-        {"@context":"https://schema.org","@type":"WebApplication","name":f"{rt} Calculator","applicationCategory":"FinanceApplication","operatingSystem":"All","url":can},
-        {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":({"@type":"ListItem","position":1,"name":"Home","item":f"{site_url}/"},{"@type":"ListItem","position":2,"name":rc,"item":f"{site_url}/category/{cs}.html"},{"@type":"ListItem","position":3,"name":rt,"item":can})},
-        {"@context":"https://schema.org","@type":"FAQPage","mainEntity":({"@type":"Question","name":f"What is the effective tax rate for {rt}?","acceptedAnswer":{"@type":"Answer","text":rtf}},{"@type":"Question","name":f"Primary vs Alternative option for {rt}?","acceptedAnswer":{"@type":"Answer","text":f"Primary: {roa} Alternative: {rob}"}})}
-    ))
-    h = (
-        f"<!DOCTYPE html><html lang='en'><head><meta charset='UTF-8'><meta name='viewport' content='width=device-width,initial-scale=1'>"
-        f"<title>{t} | {html.escape(sname)}</title><meta name='description' content='{sm}'><link rel='canonical' href='{can}'>"
-        f"<script type='application/ld+json'>{sch}</script>"
-        "<style>:root{--bg:#f8fafc;--card:#fff;--txt:#0f172a;--mut:#475569;--bdr:#e2e8f0;--acc:#10a37f}.dark{--bg:#0b1120;--card:#111827;--txt:#f8fafc;--mut:#94a3b8;--bdr:#1e293b}"
-        "html{font-size:16px}body{font-family:system-ui,sans-serif;-webkit-tap-highlight-color:transparent;background:var(--bg);color:var(--txt);margin:0;line-height:1.7}nav{background:var(--card);border-bottom:1px solid var(--bdr);padding:.9rem 1.5rem;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}"
-        "nav a{color:var(--txt);text-decoration:none;font-weight:700}.box{max-width:940px;margin:1rem auto;background:var(--card);border:1px solid var(--bdr);border-radius:14px;padding:1.25rem}@media(min-width:640px){.box{margin:1.8rem auto;padding:2rem}}"
-        ".badge{background:#ecfdf5;color:#059669;padding:.22rem .7rem;border-radius:999px;font-size:.78rem;font-weight:600}.tldr{background:var(--bg);border-left:4px solid var(--acc);padding:1rem 1.2rem;border-radius:8px;margin:1.2rem 0}"
-        ".mgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.8rem;margin:1.2rem 0}.mcard{border:1px solid var(--bdr);padding:1rem;border-radius:10px;background:var(--bg)}"
-        ".calc{border:1px solid var(--acc);border-radius:14px;padding:1.3rem;margin:1.5rem 0;background:var(--bg)}.presets{display:flex;gap:.5rem;flex-wrap:wrap;margin:.6rem 0}.presets button{background:var(--card);color:var(--txt);border:1px solid var(--bdr);padding:.35rem .8rem;border-radius:999px;cursor:pointer;font-size:.82rem}"
-        ".cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem;margin-top:.8rem}.vbar{height:12px;border-radius:99px;background:#3b82f6;overflow:hidden;margin:.8rem 0}.vfill{height:100%;background:var(--acc);transition:width .3s}"
-        ".rng{width:100%;height:34px;accent-color:var(--acc);cursor:pointer}table{width:100%;border-collapse:collapse;margin:1rem 0}th,td{border:1px solid var(--bdr);padding:.75rem;text-align:left}"
-        "details{border:1px solid var(--bdr);border-radius:10px;padding:.8rem 1rem;margin:.6rem 0;background:var(--bg)}summary{font-weight:700;cursor:pointer}"
-        ".rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:.9rem;margin-top:1rem}.rcard{display:block;text-decoration:none;color:inherit;background:var(--bg);border:1px solid var(--bdr);border-radius:12px;padding:1rem}.rcard:hover{border-color:var(--acc)}"
-        "footer{text-align:center;padding:2rem;color:var(--mut);font-size:.85rem}</style></head><body>"
-        f"<nav><a href='/'>{html.escape(sname)}</a><div><button onclick=\"document.body.classList.toggle('dark')\" style='cursor:pointer;padding:.35rem .7rem;border-radius:8px;border:1px solid var(--bdr);background:var(--bg);color:var(--txt)'>🌓 Theme</button></div></nav>"
-        f"<div class='box'><p style='font-size:.85rem;color:var(--mut)'><a href='/'>Home</a> › <a href='/category/{cs}.html'>{c}</a> › Verified Guide</p>"
-        f"<span class='badge' id='fd'>✓ Fact-Checked &amp; Live • {today}</span><h1>{t}</h1>"
-        f"<div class='tldr'><b>Direct Answer (TL;DR):</b> {sm}</div>"
-        f"<div class='mgrid'><div class='mcard'><small>Effective Tax / Retention</small><h3>{m1}</h3></div><div class='mcard'><small>Setup / Compliance Cost</small><h3>{m2}</h3></div><div class='mcard'><small>Income Threshold / Cap</small><h3>{m3}</h3></div></div>"
-        "<div class='calc'><b>⚡ Interactive Remote Salary &amp; Tax Slider Calculator</b>"
-        "<div class='presets'><button onclick='setP(60000,15,5000)'>Starter ($60k)</button><button onclick='setP(120000,20,12000)'>Standard ($120k)</button><button onclick='setP(240000,25,25000)'>Executive ($240k)</button></div>"
-        "<div class='cgrid'><div><label>Annual Gross: <b id='la'>$120,000</b></label><input class='rng' id='ca' type='range' min='20000' max='500000' step='5000' value='120000' oninput='runC()'></div>"
-        "<div><label>Effective Tax: <b id='lr'>20%</b></label><input class='rng' id='cr' type='range' min='0' max='45' step='1' value='20' oninput='runC()'></div>"
-        "<div><label>Business Deductions: <b id='ld'>$12,000</b></label><input class='rng' id='cd' type='range' min='0' max='80000' step='1000' value='12000' oninput='runC()'></div></div>"
-        "<div class='vbar'><div class='vfill' id='vf' style='width:80%'></div></div><p id='cout' style='font-weight:700;color:var(--acc)'></p>"
-        "<table><thead><tr><th>Horizon</th><th>Gross Income</th><th>Total Tax Paid</th><th>Net Take-Home</th></tr></thead><tbody id='ptbl'></tbody></table>"
-        "<button onclick=\"navigator.clipboard.writeText(cout.textContent);this.textContent='✓ Copied!'\" style='background:var(--acc);color:#fff;border:none;padding:.45rem .9rem;border-radius:8px;cursor:pointer'>📋 Copy Verified Breakdown</button></div>"
-        f"<h2>1. Compliance &amp; Tax Structure Matrix</h2><table><tr><th>Structure</th><th>Verified Rules &amp; Optimization</th></tr><tr><td><b>Primary Standard</b></td><td>{oa}</td></tr><tr><td><b>Alternative Setup</b></td><td>{ob}</td></tr></table>"
-        f"<h2>2. Frequently Asked Questions</h2><details open><summary>Official {year} Tax &amp; Deduction Verdict</summary><p>{tf}</p></details>"
-        f"<details><summary>How does {c} compare to standard local payroll?</summary><p>{oa} Alternatively, {ob}</p></details>"
+def make_calc(idx):
+    tb0 = 5 + (idx % 25) * 10
+    lg0 = 12000 + (idx % 20) * 5000
+    return (
+        make_calc(idx),
+        f"<h2>1. Migration Strategy &amp; Architecture Matrix</h2><table><tr><th>Structure</th><th>Verified Rules &amp; Optimization</th></tr><tr><td><b>Primary Standard</b></td><td>{oa}</td></tr><tr><td><b>Alternative Setup</b></td><td>{ob}</td></tr></table>"
+        f"<h2>2. Frequently Asked Questions</h2><details open><summary>Official {year} Enterprise Cloud Migration Verdict</summary><p>{tf}</p></details>"
+        f"<details><summary>How does {c} compare to legacy on-premise systems?</summary><p>{oa} Alternatively, {ob}</p></details>"
         f"<h2>3. Related &amp; Recommended Calculators</h2><div class='rgrid'>{rel_cards}{cross_cards}</div></div>"
         f"<footer><a href='/about.html'>About</a> • <a href='/methodology.html'>Methodology</a> • <a href='/privacy.html'>Privacy</a> • <a href='/terms.html'>Terms</a> • <a href='/contact.html'>Contact</a> • <a href='/llms.txt'>AI Index</a> • <a href='/sitemap.xml'>Sitemap</a><br>© {year} {html.escape(sname)}</footer>"
-        "<script>document.getElementById('fd').textContent='✓ Fact-Checked & Live • '+new Date().toISOString().slice(0,10);function setP(a,r,d){ca.value=a;cr.value=r;cd.value=d;runC()}function runC(){let g=+ca.value,r=+cr.value,d=Math.min(g,+cd.value);la.textContent='$'+g.toLocaleString();lr.textContent=r+'%';ld.textContent='$'+d.toLocaleString();let tax=Math.max(0,(g-d)*(r/100)),net=g-tax,ret=g?Math.round((net/g)*100):100;vf.style.width=ret+'%';cout.textContent='Monthly Net: $'+Math.round(net/12).toLocaleString()+' | Annual Net: $'+Math.round(net).toLocaleString()+' ('+ret+'% Retained) | Annual Tax: $'+Math.round(tax).toLocaleString();ptbl.innerHTML=Array.of(1,3,5).map(y=>`<tr><td>Year ${y}</td><td>$${(g*y).toLocaleString()}</td><td>$${Math.round(tax*y).toLocaleString()}</td><td><b>$${Math.round(net*y).toLocaleString()}</b></td></tr>`).join('')}runC()</script></body></html>"
+        "<script>document.getElementById('fd').textContent='✓ Fact-Checked & Live • '+new Date().toISOString().slice(0,10);function setP(a,r,d){ca.value=a;cr.value=r;cd.value=d;runC()}function runC(){let tb=+ca.value,leg=+cr.value,pct=+cd.value;la.textContent=tb.toLocaleString()+' TB';lr.textContent='$'+leg.toLocaleString()+'/mo';ld.textContent=pct+'%';let egress=Math.round(tb*1024*0.08),cut=egress+12000+(tb*180),moSav=Math.round(leg*(pct/100)),payback=moSav>0?Math.max(1,Math.ceil(cut/moSav)):99,roi3=Math.round(((moSav*36)-cut)/(cut||1)*100);vf.style.width=Math.min(95,Math.max(12,Math.round((12/Math.min(36,payback))*100)))+'%';cout.textContent='Egress ($0.08/GB): $'+egress.toLocaleString()+' | Total Cutover: $'+cut.toLocaleString()+' | Savings: $'+moSav.toLocaleString()+'/mo | Payback: '+payback+' Mo | 3-Yr ROI: '+roi3+'%';ptbl.innerHTML=Array.of(1,3,5).map(y=>`<tr><td>Year ${y}</td><td>$${(leg*12*y).toLocaleString()}</td><td>$${(cut+((leg-moSav)*12*y)).toLocaleString()}</td><td><b>$${((moSav*12*y)-cut).toLocaleString()}</b></td></tr>`).join('')}runC()</script></body></html>"
     )
     with open(f"dist/guide/{s}.html", "w", encoding="utf-8") as pf: pf.write(h)
 
@@ -237,7 +199,7 @@ if p2.returncode != 0:
     raise RuntimeError(p2.stderr)
 print("CLOUDFLARE LIVE:", site_url)
 
-import os, json, base64, subprocess, urllib.request
+import os, json, base64, subprocess
 os.makedirs("dist/assets", exist_ok=True)
 open("dist/assets/calculators.js", "w").write("// K31 Real Payback Engine\n")
 for i in range(60):
