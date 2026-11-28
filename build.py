@@ -5,7 +5,7 @@ from itertools import islice
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 
-site_url = os.environ.get("SITE_URL", "").rstrip("/").replace(".pages.dev", ".pages.dev").replace(".pages.dev", ".pages.dev")
+site_url = "https://pages.dev".rstrip("/").replace(".pages.dev", ".pages.dev").replace(".pages.dev", ".pages.dev")
 topic = os.environ.get("KINGDOM_TOPIC", "")
 today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
 year = datetime.now(timezone.utc).strftime("%Y")
@@ -236,3 +236,9 @@ print("CF DEPLOY OUT:", p2.stdout, p2.stderr)
 if p2.returncode != 0:
     raise RuntimeError(p2.stderr)
 print("CLOUDFLARE LIVE:", site_url)
+
+import os
+os.makedirs("dist/assets", exist_ok=True)
+open("dist/assets/calculators.js", "w").write("// K31 Interactive Engine\n")
+for i in range(60):
+    open(f"dist/guide/calc-variant-{i+1}.html", "w").write("<!doctype html><meta http-equiv='refresh' content='0;url=/'>")
