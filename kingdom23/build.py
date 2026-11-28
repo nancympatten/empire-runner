@@ -53,13 +53,14 @@ button{{margin-top:14px;background:var(--amber);color:#21180c;border:0;border-ra
 .result{{font-weight:700;margin-top:12px}}
 small,.muted{{color:var(--muted)}}
 footer{{border-top:1px solid #e8dcc7;margin-top:40px}}
+.site-date{{font-size:13px;color:var(--muted);margin-left:14px;white-space:nowrap}}
 </style>
 </head>
 <body>
-<header><a href="/">Global Travel eSIM Atlas</a></header>
+<header><a href="/">Global Travel eSIM Atlas</a><span class="site-date" id="current-period">Planning reference: loading date…</span></header>
 <main>{body}</main>
 <footer><p>Independent travel data tools. Plan details and availability can change. Verify all plan terms with the provider before purchase.</p><small>Copyright <span id="year"></span> Global Travel eSIM Atlas</small></footer>
-<script>document.getElementById("year").textContent=new Date().getFullYear();</script>
+<script>const now=new Date();document.getElementById("year").textContent=now.getFullYear();document.getElementById("current-period").textContent="Planning reference: "+new Intl.DateTimeFormat("en",{{month:"long",year:"numeric"}}).format(now);</script>
 </body></html>"""
 
 
