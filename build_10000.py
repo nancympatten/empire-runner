@@ -102,7 +102,7 @@ sname = " ".join(w.capitalize() for w in next(iter(site_url.split("//")[-1].spli
 
 for pg, hd, bd in (
     ("about", f"About {sname}", f"{sname} provides 10,000+ 10,000+ localized enterprise SaaS, ERP & cloud data migration payback and ROI calculators verified for {year}."),
-    ("methodology", "Cloud Migration Payback &amp; 3-Year ROI Methodology", "Calculations model statutory progressive tax brackets, standard deductions, and bilateral social security rules."),
+    ("methodology", "Cloud Migration Payback &amp; 3-Year ROI Methodology", "Calculations model AWS/GCP/Azure data egress ($0.08/GB), engineering cutover hours, and 3-year SaaS licensing TCO."),
     ("privacy", "Privacy Policy", "All interactive calculator slider inputs execute 100% locally in your browser without storing personal data."),
     ("terms", "Terms of Service", "Calculators are provided for educational estimation; confirm final filings with a licensed cross-border CPA."),
     ("contact", "Contact Editorial Desk", f"Reach {sname} verification team for benchmark updates or verified rate audits.")
