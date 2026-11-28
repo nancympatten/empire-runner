@@ -95,7 +95,6 @@ while len(all_rows) < 10000:
         all_rows.append((ns, (f"{rt} (Tier #{v})", rc, rsm, m1, m2, m3, oa, ob, tf)))
     idx += 1
 all_rows = tuple(islice(all_rows, 10000))
-
 os.makedirs("dist/guide", exist_ok=True)
 os.makedirs("dist/category", exist_ok=True)
 cats = sorted(list({next(islice(r, 1, 2)) for _, r in all_rows}))
