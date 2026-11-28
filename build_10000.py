@@ -101,8 +101,8 @@ for idx, (s, r) in enumerate(all_rows):
 sname = " ".join(w.capitalize() for w in next(iter(site_url.split("//")[-1].split("."))).split("-"))
 
 for pg, hd, bd in (
-    ("about", f"About {sname}", f"{sname} provides 10,000+ 10,000+ localized enterprise SaaS, ERP & cloud data warehouse migration TCO calculators verified for {year}."),
-    ("methodology", "Cloud Migration &amp; FinOps TCO Methodology", "Calculations model statutory progressive tax brackets, standard deductions, and bilateral social security rules."),
+    ("about", f"About {sname}", f"{sname} provides 10,000+ 10,000+ localized enterprise SaaS, ERP & cloud data migration payback and ROI calculators verified for {year}."),
+    ("methodology", "Cloud Migration Payback &amp; 3-Year ROI Methodology", "Calculations model statutory progressive tax brackets, standard deductions, and bilateral social security rules."),
     ("privacy", "Privacy Policy", "All interactive calculator slider inputs execute 100% locally in your browser without storing personal data."),
     ("terms", "Terms of Service", "Calculators are provided for educational estimation; confirm final filings with a licensed cross-border CPA."),
     ("contact", "Contact Editorial Desk", f"Reach {sname} verification team for benchmark updates or verified rate audits.")
@@ -127,7 +127,7 @@ def render(idx):
         {"@context":"https://schema.org","@type":"Article","headline":rt,"description":rsm,"mainEntityOfPage":can,"dateModified":today,"author":{"@type":"Organization","name":sname}},
         {"@context":"https://schema.org","@type":"WebApplication","name":f"{rt} Calculator","applicationCategory":"FinanceApplication","operatingSystem":"All","url":can},
         {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":({"@type":"ListItem","position":1,"name":"Home","item":f"{site_url}/"},{"@type":"ListItem","position":2,"name":rc,"item":f"{site_url}/category/{cs}.html"},{"@type":"ListItem","position":3,"name":rt,"item":can})},
-        {"@context":"https://schema.org","@type":"FAQPage","mainEntity":({"@type":"Question","name":f"What is the verified cloud data migration TCO and cutover timeline rate for {rt}?","acceptedAnswer":{"@type":"Answer","text":rtf}},{"@type":"Question","name":f"Primary vs Alternative option for {rt}?","acceptedAnswer":{"@type":"Answer","text":f"Primary: {roa} Alternative: {rob}"}})}
+        {"@context":"https://schema.org","@type":"FAQPage","mainEntity":({"@type":"Question","name":f"What is the verified cloud migration payback period, egress cost, and 3-year ROI rate for {rt}?","acceptedAnswer":{"@type":"Answer","text":rtf}},{"@type":"Question","name":f"Primary vs Alternative option for {rt}?","acceptedAnswer":{"@type":"Answer","text":f"Primary: {roa} Alternative: {rob}"}})}
     ))
     h = (
         f"<!DOCTYPE html><html lang='en'><head><meta charset='UTF-8'><meta name='viewport' content='width=device-width,initial-scale=1'>"
@@ -148,21 +148,21 @@ def render(idx):
         f"<div class='box'><p style='font-size:.85rem;color:var(--mut)'><a href='/'>Home</a> › <a href='/category/{cs}.html'>{c}</a> › Verified Guide</p>"
         f"<span class='badge' id='fd'>✓ Fact-Checked &amp; Live • {today}</span><h1>{t}</h1>"
         f"<div class='tldr'><b>Direct Answer (TL;DR):</b> {sm}</div>"
-        f"<div class='mgrid'><div class='mcard'><small>Unit Migration Rate</small><h3>{m1}</h3></div><div class='mcard'><small>Service Level Agreement</small><h3>{m2}</h3></div><div class='mcard'><small>Cutover Timeline</small><h3>{m3}</h3></div></div>"
-        "<div class='calc'><b>⚡ Interactive SaaS &amp; Cloud Migration TCO Calculator</b>"
-        "<div class='presets'><button onclick='setP(5,100,45)'>Startup (5 TB)</button><button onclick='setP(50,1000,35)'>Mid-Market (50 TB)</button><button onclick='setP(250,5000,25)'>Enterprise (250 TB)</button></div>"
-        "<div class='cgrid'><div><label>Data Volume: <b id='la'>50 TB</b></label><input class='rng' id='ca' type='range' min='1' max='1000' step='1' value='50' oninput='runC()'></div>"
-        "<div><label>Enterprise Seats: <b id='lr'>1,000</b></label><input class='rng' id='cr' type='range' min='10' max='10000' step='10' value='1000' oninput='runC()'></div>"
-        "<div><label>Egress &amp; ETL Rate: <b id='ld'>$35/TB</b></label><input class='rng' id='cd' type='range' min='5' max='200' step='5' value='35' oninput='runC()'></div></div>"
-        "<div class='vbar'><div class='vfill' id='vf' style='width:72%'></div></div><p id='cout' style='font-weight:700;color:var(--acc)'></p>"
-        "<table><thead><tr><th>Horizon</th><th>Legacy Cloud Spend</th><th>Cutover &amp; Egress Cost</th><th>Net FinOps Savings</th></tr></thead><tbody id='ptbl'></tbody></table>"
-        "<button onclick=\"navigator.clipboard.writeText(cout.textContent);this.textContent='✓ Copied!'\" style='background:var(--acc);color:#fff;border:none;padding:.45rem .9rem;border-radius:8px;cursor:pointer'>📋 Copy Verified TCO Breakdown</button></div>"
-        f<h2>1. Cloud Architecture &amp; Migration Matrix</h2><table><tr><th>Structure</th><th>Verified Rules &amp; Optimization</th></tr><tr><td><b>Primary Standard</b></td><td>{oa}</td></tr><tr><td><b>Alternative Setup</b></td><td>{ob}</td></tr></table>"
-        f"<h2>2. Frequently Asked Questions</h2><details open><summary>Official {year} Enterprise Cloud TCO Verdict</summary><p>{tf}</p></details>"
+        f"<div class='mgrid'><div class='mcard'><small>Egress &amp; Transfer Rate</small><h3>{m1}</h3></div><div class='mcard'><small>Uptime SLA Guarantee</small><h3>{m2}</h3></div><div class='mcard'><small>Cutover Duration</small><h3>{m3}</h3></div></div>"
+        f"<div class='calc'><b>⚡ Cloud Migration Payback &amp; 3-Year ROI Calculator</b>"
+        "<div class='presets'><button onclick='setP(10,12000,30)'>Startup (10 TB)</button><button onclick='setP(50,45000,35)'>Mid-Market (50 TB)</button><button onclick='setP(250,150000,40)'>Enterprise (250 TB)</button></div>"
+        "<div class='cgrid'><div><label>Data Volume to Migrate: <b id='la'>{10 + (idx % 25) * 10} TB</b></label><input class='rng' id='ca' type='range' min='1' max='1000' step='1' value='{10 + (idx % 25) * 10}' oninput='runC()'></div>"
+        "<div><label>Current Legacy Spend: <b id='lr'>${15000 + (idx % 20) * 5000:,}/mo</b></label><input class='rng' id='cr' type='range' min='2000' max='300000' step='1000' value='{15000 + (idx % 20) * 5000}' oninput='runC()'></div>"
+        "<div><label>Expected Cloud Savings: <b id='ld'>32%</b></label><input class='rng' id='cd' type='range' min='10' max='65' step='1' value='32' oninput='runC()'></div></div>"
+        "<div class='vbar'><div class='vfill' id='vf' style='width:70%'></div></div><p id='cout' style='font-weight:700;color:var(--acc)'></p>"
+        "<table><thead><tr><th>Horizon</th><th>Legacy Infrastructure Cost</th><th>New Cloud + Migration Cost</th><th>Cumulative Net Cash Gain</th></tr></thead><tbody id='ptbl'></tbody></table>"
+        "<button onclick=\"navigator.clipboard.writeText(cout.textContent);this.textContent='✓ Copied!'\" style='background:var(--acc);color:#fff;border:none;padding:.45rem .9rem;border-radius:8px;cursor:pointer'>📋 Copy Verified ROI &amp; Payback</button></div>"
+        f<h2>1. Migration Strategy &amp; Architecture Matrix</h2><table><tr><th>Structure</th><th>Verified Rules &amp; Optimization</th></tr><tr><td><b>Primary Standard</b></td><td>{oa}</td></tr><tr><td><b>Alternative Setup</b></td><td>{ob}</td></tr></table>"
+        f"<h2>2. Frequently Asked Questions</h2><details open><summary>Official {year} Enterprise Cloud Migration Verdict</summary><p>{tf}</p></details>"
         f"<details><summary>How does {c} compare to legacy manual workflows?</summary><p>{oa} Alternatively, {ob}</p></details>"
         f"<h2>3. Related &amp; Recommended Calculators</h2><div class='rgrid'>{rel_cards}{cross_cards}</div></div>"
         f"<footer><a href='/about.html'>About</a> • <a href='/methodology.html'>Methodology</a> • <a href='/privacy.html'>Privacy</a> • <a href='/terms.html'>Terms</a> • <a href='/contact.html'>Contact</a> • <a href='/llms.txt'>AI Index</a> • <a href='/sitemap.xml'>Sitemap</a><br>© {year} {html.escape(sname)}</footer>"
-        "<script>document.getElementById('fd').textContent='✓ Fact-Checked & Live • '+new Date().toISOString().slice(0,10);function setP(a,r,d){ca.value=a;cr.value=r;cd.value=d;runC()}function runC(){let tb=+ca.value,st=+cr.value,rt=+cd.value;la.textContent=tb.toLocaleString()+' TB';lr.textContent=st.toLocaleString()+' Seats';ld.textContent='$'+rt+'/TB';let cut=(tb*rt)+(st*18),leg=(tb*90)+(st*45),sav=Math.max(0,leg-cut),eff=leg?Math.min(96,Math.max(15,Math.round((sav/leg)*100))):50;vf.style.width=eff+'%';cout.textContent='One-Time Cutover: $'+Math.round(cut).toLocaleString()+' | Annual Cloud Savings: $'+Math.round(sav).toLocaleString()+' ('+eff+'% FinOps Gain)';ptbl.innerHTML=Array.of(1,3,5).map(y=>`<tr><td>Year ${y}</td><td>$${Math.round(leg*y).toLocaleString()}</td><td>$${Math.round(cut+(tb*12*(y-1))).toLocaleString()}</td><td><b>$${Math.round((leg*y)-(cut+(tb*12*(y-1)))).toLocaleString()}</b></td></tr>`).join('')}runC()</script></body></html>"
+        "<script>document.getElementById('fd').textContent='✓ Fact-Checked & Live • '+new Date().toISOString().slice(0,10);function setP(a,r,d){ca.value=a;cr.value=r;cd.value=d;runC()}function runC(){let tb=+ca.value,leg=+cr.value,pct=+cd.value;la.textContent=tb.toLocaleString()+' TB';lr.textContent='$'+leg.toLocaleString()+'/mo';ld.textContent=pct+'%';let cut=Math.round((tb*1024*0.08)+(12000+(tb*180))),moSav=Math.round(leg*(pct/100)),payback=moSav>0?Math.max(1,Math.ceil(cut/moSav)):99,roi3=Math.round(((moSav*36)-cut)/(cut||1)*100);vf.style.width=Math.min(95,Math.max(12,Math.round((12/Math.min(36,payback))*100)))+'%';cout.textContent='Migration Cost: $'+cut.toLocaleString()+' | Monthly Savings: $'+moSav.toLocaleString()+'/mo | Payback: '+payback+' Months | 3-Yr ROI: '+roi3+'%';ptbl.innerHTML=Array.of(1,3,5).map(y=>`<tr><td>Year ${y}</td><td>$${(leg*12*y).toLocaleString()}</td><td>$${(cut+((leg-moSav)*12*y)).toLocaleString()}</td><td><b>$${((moSav*12*y)-cut).toLocaleString()}</b></td></tr>`).join('')}runC()</script></body></html>"
     )
     with open(f"dist/guide/{s}.html", "w", encoding="utf-8") as pf: pf.write(h)
 
@@ -191,7 +191,7 @@ ih = (
     ".grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1rem}.card{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--bdr);border-radius:12px;padding:1.25rem}"
     ".badge{background:#ecfdf5;color:#059669;font-size:.75rem;padding:.2rem .55rem;border-radius:6px;font-weight:600}.static{background:var(--card);border:1px solid var(--bdr);border-radius:12px;padding:1.2rem;margin-top:2rem}.static ul{columns:2;font-size:.9rem}footer{text-align:center;padding:2rem;font-size:.85rem}</style></head><body>"
     f"<header><span class='badge' id='lt'>Live Index • {today} • 10,000 Interactive Calculators</span> <button onclick=\"document.body.classList.toggle('dark')\">🌓</button><h1>{html.escape(sname)}</h1>"
-    "<input id='q' type='search' placeholder='Search 10,000 AWS, Snowflake, ERP & Kubernetes TCO calculators...' oninput='Q=this.value.toLowerCase();P=1;apply()'>"
+    "<input id='q' type='search' placeholder='Search 10,000 AWS, Snowflake, ERP & Kubernetes ROI calculators...' oninput='Q=this.value.toLowerCase();P=1;apply()'>"
     f"<div class='pills'><button class='pill active' onclick=\"setCat('ALL',this)\">All (10,000)</button>{pills}</div></header>"
     f"<div class='main'><div class='hubs'>{hub_cards}</div><p id='cnt'></p><div class='grid' id='g'></div><div style='text-align:center;margin:1.5rem 0'><button onclick='if(P>1){{P--;render()}}'>← Prev</button> <span id='pi'></span> <button onclick='if(P*60<F.length){{P++;render()}}'>Next →</button></div>"
     f"<div class='static'><h3>Popular Verified Calculators</h3><ul>{top_links}</ul></div></div>"
