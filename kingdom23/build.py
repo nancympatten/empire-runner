@@ -54,13 +54,50 @@ button{{margin-top:14px;background:var(--amber);color:#21180c;border:0;border-ra
 small,.muted{{color:var(--muted)}}
 footer{{border-top:1px solid #e8dcc7;margin-top:40px}}
 .site-date{{font-size:13px;color:var(--muted);margin-left:14px;white-space:nowrap}}
+.live-panel{{margin:14px auto;padding:12px 16px;max-width:1100px;background:#f4f7fa;border:1px solid #dce5ed;border-radius:12px;display:flex;gap:10px 22px;flex-wrap:wrap;font-size:13px;color:#334155}}
+.live-panel strong{{color:#167447}}
+.live-dot{{display:inline-block;width:8px;height:8px;background:#16a34a;border-radius:50%;margin-right:5px}}
 </style>
 </head>
 <body>
-<header><a href="/">Global Travel eSIM Atlas</a><span class="site-date" id="current-period">Planning reference: loading date…</span></header>
+<header><a href="/">Global Travel eSIM Atlas</a><span class="site-date" id="current-period">Planning reference: loading…</span></header>
+<section class="live-panel" aria-label="Live site clock">
+<strong><span class="live-dot"></span> LIVE SITE CLOCK</strong>
+<div>Local date: <span id="live-date">Loading…</span></div>
+<div>Local time: <span id="live-time">Loading…</span></div>
+<div>UTC time: <span id="utc-time">Loading…</span></div>
+<div>Timezone: <span id="live-zone">Loading…</span></div>
+<div>Page opened: <span id="page-opened">Loading…</span></div>
+</section>
 <main>{body}</main>
-<footer><p>Independent travel data tools. Plan details and availability can change. Verify all plan terms with the provider before purchase.</p><small>Copyright <span id="year"></span> Global Travel eSIM Atlas</small></footer>
-<script>const now=new Date();document.getElementById("year").textContent=now.getFullYear();document.getElementById("current-period").textContent="Planning reference: "+new Intl.DateTimeFormat("en",{{month:"long",year:"numeric"}}).format(now);</script>
+<footer><p>Independent travel data tools. Plan details and availability can change. Verify all plan terms with the provider before purchase.</p><small>Copyright <span id="year"></span> Global Travel eSIM Atlas · Live clock uses your device time.</small></footer>
+<script>
+(function(){{
+const $=id=>document.getElementById(id);
+const baseTitle=document.title;
+const opened=new Date();
+const dateFmt=new Intl.DateTimeFormat("en",{{
+weekday:"long",year:"numeric",month:"long",day:"numeric"
+}});
+const timeFmt=new Intl.DateTimeFormat("en",{{
+hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:true
+}});
+function tick(){{
+const now=new Date();
+const date=dateFmt.format(now);
+$("live-date").textContent=date;
+$("live-time").textContent=timeFmt.format(now);
+$("utc-time").textContent=now.toISOString().replace("T"," ").slice(0,19)+" UTC";
+$("live-zone").textContent=Intl.DateTimeFormat().resolvedOptions().timeZone||"Device timezone";
+$("page-opened").textContent=timeFmt.format(opened);
+$("current-period").textContent="Planning reference: "+new Intl.DateTimeFormat("en",{{month:"long",year:"numeric"}}).format(now);
+$("year").textContent=now.getFullYear();
+document.title=baseTitle+" | Live clock · "+date;
+}}
+tick();
+setInterval(tick,1000);
+}})();
+</script>
 </body></html>"""
 
 
