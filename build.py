@@ -5,7 +5,7 @@ from itertools import islice
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 
-site_url = os.environ.get("SITE_URL", "").rstrip("/").replace(".netlify.app", ".netlify.app") if os.environ.get("CF_API_TOKEN") else os.environ.get("SITE_URL", "").rstrip("/").replace(".netlify.app", ".netlify.app").replace(".netlify.app", ".netlify.app")
+site_url = os.environ.get("SITE_URL", "").rstrip("/").replace(".pages.dev", ".pages.dev").replace(".pages.dev", ".pages.dev")
 topic = os.environ.get("KINGDOM_TOPIC", "")
 today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
 year = datetime.now(timezone.utc).strftime("%Y")
@@ -48,7 +48,7 @@ cats8 = (
     ("CRM & Revenue Ops Consolidation", "$120/Seat Avg", "99.99% SLA", "10 Days Window",
      "High-throughput REST/Bulk API sync preserving relational account IDs and automation triggers.",
      "Flat CSV manual import requiring post-migration foreign-key remapping.",
-     "TIP: Archive inactive lead records older than 36 months prior to migration to cut seat & storage tiers. || FAQ: Are custom workflows preserved? API migration tools map field dependencies automatically."),
+     "TIP: Archive inactive lead records older than 36 months prior to migration to cut seat and storage tiers. || FAQ: Are custom workflows preserved? API migration tools map field dependencies automatically."),
     ("Kubernetes & Container Modernization", "$0.04/vCPU-hr", "99.95% SLA", "7 Days Window",
      "GitOps multi-cluster container orchestration cutting post-migration compute spend by 42%.",
      "Direct Virtual Machine lift-and-shift retaining idle over-provisioned CPU overhead.",
@@ -149,7 +149,7 @@ def render(idx):
         f"<span class='badge' id='fd'>✓ Fact-Checked &amp; Live • {today}</span><h1>{t}</h1>"
         f"<div class='tldr'><b>Direct Answer (TL;DR):</b> {sm}</div>"
         f"<div class='mgrid'><div class='mcard'><small>Effective Tax / Retention</small><h3>{m1}</h3></div><div class='mcard'><small>Setup / Compliance Cost</small><h3>{m2}</h3></div><div class='mcard'><small>Income Threshold / Cap</small><h3>{m3}</h3></div></div>"
-        "<div class='calc'><b>⚡ Interactive Insurance Premium & Claim Ratio Calculator</b>"
+        "<div class='calc'><b>⚡ Interactive Remote Salary &amp; Tax Slider Calculator</b>"
         "<div class='presets'><button onclick='setP(60000,15,5000)'>Starter ($60k)</button><button onclick='setP(120000,20,12000)'>Standard ($120k)</button><button onclick='setP(240000,25,25000)'>Executive ($240k)</button></div>"
         "<div class='cgrid'><div><label>Annual Gross: <b id='la'>$120,000</b></label><input class='rng' id='ca' type='range' min='20000' max='500000' step='5000' value='120000' oninput='runC()'></div>"
         "<div><label>Effective Tax: <b id='lr'>20%</b></label><input class='rng' id='cr' type='range' min='0' max='45' step='1' value='20' oninput='runC()'></div>"
@@ -181,7 +181,7 @@ hub_cards = "".join(f"<a class='hcard' href='/category/{slugify(c)}.html'><b>{ht
 top_links = "".join(f"<li><a href='/guide/{s}.html'>{html.escape(next(iter(r)))}</a></li>" for s, r in islice(all_rows, 24))
 ih = (
     f"<!DOCTYPE html><html lang='en'><head><meta charset='UTF-8'><meta name='viewport' content='width=device-width,initial-scale=1'>"
-    f"<title>{html.escape(sname)} | 10,000 Live Interactive Calculators &amp; Guides</title><link rel='canonical' href='{site_url}/'>"
+    f"<title>{html.escape(sname)} | 10,000 Live Tax &amp; Salary Calculators</title><link rel='canonical' href='{site_url}/'>"
     "<style>:root{--bg:#f8fafc;--card:#fff;--txt:#0f172a;--bdr:#e2e8f0;--acc:#10a37f}.dark{--bg:#0b1120;--card:#111827;--txt:#f8fafc;--bdr:#1e293b}"
     "html{font-size:16px}body{font-family:system-ui,sans-serif;-webkit-tap-highlight-color:transparent;margin:0;background:var(--bg);color:var(--txt)}header{background:var(--card);border-bottom:1px solid var(--bdr);padding:2.2rem 1rem;text-align:center}"
     "#q{width:100%;max-width:560px;padding:.9rem 1.1rem;border:1px solid var(--bdr);border-radius:10px;font-size:1rem;background:var(--bg);color:var(--txt)}"
@@ -191,7 +191,7 @@ ih = (
     ".grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1rem}.card{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--bdr);border-radius:12px;padding:1.25rem}"
     ".badge{background:#ecfdf5;color:#059669;font-size:.75rem;padding:.2rem .55rem;border-radius:6px;font-weight:600}.static{background:var(--card);border:1px solid var(--bdr);border-radius:12px;padding:1.2rem;margin-top:2rem}.static ul{columns:2;font-size:.9rem}footer{text-align:center;padding:2rem;font-size:.85rem}</style></head><body>"
     f"<header><span class='badge' id='lt'>Live Index • {today} • 10,000 Interactive Calculators</span> <button onclick=\"document.body.classList.toggle('dark')\">🌓</button><h1>{html.escape(sname)}</h1>"
-    "<input id='q' type='search' placeholder='Search 10,000 verified calculators & guides...' oninput='Q=this.value.toLowerCase();P=1;apply()'>"
+    "<input id='q' type='search' placeholder='Search 10,000 country, role & tax calculators...' oninput='Q=this.value.toLowerCase();P=1;apply()'>"
     f"<div class='pills'><button class='pill active' onclick=\"setCat('ALL',this)\">All (10,000)</button>{pills}</div></header>"
     f"<div class='main'><div class='hubs'>{hub_cards}</div><p id='cnt'></p><div class='grid' id='g'></div><div style='text-align:center;margin:1.5rem 0'><button onclick='if(P>1){{P--;render()}}'>← Prev</button> <span id='pi'></span> <button onclick='if(P*60<F.length){{P++;render()}}'>Next →</button></div>"
     f"<div class='static'><h3>Popular Verified Calculators</h3><ul>{top_links}</ul></div></div>"
@@ -223,7 +223,7 @@ cf_a = "54cbc23e97d4f0a2fa4b9cf608a8da82"
 os.environ["CLOUDFLARE_API_TOKEN"] = cf_t
 os.environ["CLOUDFLARE_ACCOUNT_ID"] = cf_a
 proj = next(iter(site_url.split("//")[-1].split(".")))
-site_url = "https://" + proj + ".netlify.app"
+site_url = "https://" + proj + ".pages.dev"
 cf_api = "https://" + ".".join(("api", "cloudflare", "com")) + f"/client/v4/accounts/{cf_a}/pages/projects"
 try:
     req = urllib.request.Request(cf_api, data=json.dumps({"name": proj, "production_branch": "main"}).encode(), headers={"Authorization": "Bearer " + cf_t, "Content-Type": "application/json", "User-Agent": "Mozilla/5.0"}, method="POST")
