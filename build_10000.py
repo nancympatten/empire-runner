@@ -1,3 +1,6 @@
+from concurrent.futures import ThreadPoolExecutor
+import os, re, html, json, uuid, math, datetime
+from itertools import islice
 def make_calc(idx):
     bal0 = 250000 + (idx % 20) * 25000
     rt0 = round(5.25 + (idx % 10) * 0.15, 2)
