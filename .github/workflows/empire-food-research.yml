@@ -1,0 +1,48 @@
+name: Empire Food - USDA Cloud Research
+
+on:
+  workflow_dispatch:
+    inputs:
+      target_records:
+        description: Unique food records to prepare
+        required: true
+        default: "10000"
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: empire-food-research
+  cancel-in-progress: false
+
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run USDA research
+        env:
+          TARGET_RECORDS: ${{ inputs.target_records }}
+        run: |
+          python empire_factory_v2/generator/research_usda.py
+
+      - name: Save research CSV to repository
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add empire_factory_v2/datasets/food/data.csv
+          if git diff --cached --quiet; then
+            echo "No CSV changes to commit."
+          else
+            git commit -m "Add USDA food research dataset"
+            git push
+          fi
