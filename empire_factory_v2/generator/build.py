@@ -50,6 +50,9 @@ def load_rows(path):
     if not rows:
         raise ValueError("CSV has headers but no data rows.")
 
+    for r in rows:
+        r["slug"] = re.sub(r"-+", "-", clean(r.get("slug"))).strip("-")
+
     slugs = [clean(r.get("slug")) for r in rows]
     duplicates = [s for s, n in Counter(slugs).items() if n > 1]
     if duplicates:
