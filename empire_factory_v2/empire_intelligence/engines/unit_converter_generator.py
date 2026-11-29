@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 import csv, json, os, re, sys, time, urllib.request, urllib.error
 from pathlib import Path
-from datetime import date
+from datetime import date, datetime
 from decimal import Decimal, InvalidOperation
 from unit_rules import conversion_factor
 
@@ -12,6 +12,12 @@ LOG = ROOT / "empire_intelligence/logs/generator.log"
 MODEL = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
 TARGET = int(os.getenv("TARGET_RECORDS", "10000"))
 BATCH = int(os.getenv("BATCH_SIZE", "10"))
+METRICS = {"requests": 0, "retries": 0, "errors": 0, "response_bytes": 0, "accepted": 0, "key_usage": {}, "batch_seconds": []}
+METRICS_FILE = LOG.with_name("analytics.json")
+
+def save_metrics():
+    METRICS_FILE.parent.mkdir(parents=True, exist_ok=True)
+    METRICS_FILE.write_text(json.dumps(METRICS, indent=2), encoding="utf-8")
 
 FIELDS = [
     "slug", "keyword", "title", "meta_description", "h1",
@@ -24,7 +30,7 @@ FIELDS = [
 
 def log(message):
     LOG.parent.mkdir(parents=True, exist_ok=True)
-    line = f"{date.today().isoformat()} {message}"
+    line = f"{datetime.now().astimezone().isoformat(timespec='seconds')} {message}"
     print(line, flush=True)
     with LOG.open("a", encoding="utf-8") as f:
         f.write(line + "\n")
@@ -98,9 +104,19 @@ def request_batch(keys, key_index, prompt, existing_slugs, existing_keywords):
             headers={"Content-Type": "application/json", "x-goog-api-key": key},
             method="POST"
         )
+        started = time.monotonic()
+        METRICS["requests"] += 1
+        METRICS["key_usage"][str((key_index + attempt) % len(keys) + 1)] = METRICS["key_usage"].get(str((key_index + attempt) % len(keys) + 1), 0) + 1
+        log(f"API_REQUEST key_index={(key_index + attempt) % len(keys) + 1} attempt={attempt + 1}/8 model={MODEL}")
         try:
             with urllib.request.urlopen(req, timeout=120) as response:
-                result = json.loads(response.read().decode())
+                raw = response.read()
+            METRICS["response_bytes"] += len(raw)
+            result = json.loads(raw.decode())
+            elapsed = round(time.monotonic() - started, 2)
+            usage = result.get("usageMetadata", {})
+            text(f"") if False else None
+            log(f"API_RESPONSE seconds={elapsed} bytes={len(raw)} prompt_tokens={usage.get('promptTokenCount', 'na')} output_tokens={usage.get('candidatesTokenCount', 'na')}")
             text = result["candidates"][0]["content"]["parts"][0]["text"]
             records = parse_response(text)
             accepted = []
@@ -140,15 +156,24 @@ def request_batch(keys, key_index, prompt, existing_slugs, existing_keywords):
                 existing_keywords.add(keyword)
             if not accepted:
                 raise ValueError("Batch contained no valid unique records.")
+            METRICS["accepted"] += len(accepted)
+            METRICS["batch_seconds"].append(round(time.monotonic() - started, 2))
+            log(f"BATCH_VALIDATION raw={len(records)} accepted={len(accepted)} rejected={len(records)-len(accepted)}")
             return accepted, (key_index + 1) % len(keys)
         except urllib.error.HTTPError as e:
-            detail = e.read().decode(errors="replace")[:500]
+            METRICS["errors"] += 1
+            METRICS["retries"] += 1
+            detail = e.read().decode(errors="replace")[:1000]
+            log(f"API_ERROR status={e.code} key_index={(key_index + attempt) % len(keys) + 1} detail={detail}")
             errors.append(f"HTTP {e.code}: {detail}")
             if e.code not in (429, 500, 502, 503, 504):
                 break
             time.sleep(min(60, 2 ** min(attempt, 6)))
         except Exception as e:
-            errors.append(str(e)[:500])
+            METRICS["errors"] += 1
+            METRICS["retries"] += 1
+            log(f"API_OR_PARSE_ERROR key_index={(key_index + attempt) % len(keys) + 1} type={type(e).__name__} detail={str(e)[:1000]}")
+            errors.append(str(e)[:1000])
             time.sleep(min(30, 2 ** min(attempt, 5)))
     raise RuntimeError("Batch failed after retries: " + " | ".join(errors[-3:]))
 
@@ -179,15 +204,19 @@ Do not repeat these existing slugs: {json.dumps(sorted(slugs)[-300:])}
 Do not repeat these existing keywords: {json.dumps(sorted(keywords)[-300:])}
 Each content field must explain the conversion clearly and accurately.
 """
+        batch_started = time.monotonic()
         accepted, key_index = request_batch(keys, key_index, prompt, slugs, keywords)
         rows.extend(accepted)
         save(rows)
-        log(f"CHECKPOINT records={len(rows)}/{TARGET} accepted={len(accepted)}")
-    log(f"COMPLETE records={len(rows)} file={OUT}")
+        save_metrics()
+        log(f"CHECKPOINT records={len(rows)}/{TARGET} accepted={len(accepted)} batch_seconds={time.monotonic()-batch_started:.2f} progress_pct={len(rows)/TARGET*100:.2f}")
+    save_metrics()
+    log(f"COMPLETE records={len(rows)} file={OUT} metrics={METRICS_FILE}")
 
 if __name__ == "__main__":
     try:
         main()
     except Exception as exc:
+        save_metrics()
         log(f"FATAL {type(exc).__name__}: {exc}")
         raise
