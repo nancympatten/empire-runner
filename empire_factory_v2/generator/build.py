@@ -181,6 +181,8 @@ def main():
     parser.add_argument("--input", default="datasets/food/data.csv")
     parser.add_argument("--output", default="output/site")
     parser.add_argument("--site-url", default="https://example.pages.dev")
+    parser.add_argument("--site-title", default="Reference Database")
+    parser.add_argument("--site-description", default="Explore useful reference and calculator pages.")
     args = parser.parse_args()
 
     site_url = args.site_url.rstrip("/")
@@ -215,10 +217,10 @@ def main():
     )
     home = f"""<!doctype html><html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Food Nutrition &amp; Calorie Database</title>
-<meta name="description" content="Explore food nutrition information and reference pages.">
+<title>{html.escape(args.site_title)}</title>
+<meta name="description" content="{html.escape(args.site_description, quote=True)}">
 <link rel="canonical" href="{esc(site_url)}/">
-</head><body><main><h1>Food Nutrition Database</h1>
+</head><body><main><h1>{html.escape(args.site_title)}</h1>
 <p>Browse the available reference pages.</p><ul>{links}</ul></main>
 <footer>Copyright &copy; {year}. All rights reserved.</footer></body></html>"""
     (output / "index.html").write_text(home, encoding="utf-8")
