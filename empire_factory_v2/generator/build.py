@@ -181,8 +181,8 @@ def main():
     parser.add_argument("--input", default="datasets/food/data.csv")
     parser.add_argument("--output", default="output/site")
     parser.add_argument("--site-url", default="https://example.pages.dev")
-    parser.add_argument("--site-title", default="Reference Database")
-    parser.add_argument("--site-description", default="Explore useful reference and calculator pages.")
+    parser.add_argument("--site-title", default="Food Nutrition & Calorie Database")
+    parser.add_argument("--site-description", default="Explore food nutrition information and reference pages.")
     args = parser.parse_args()
 
     site_url = args.site_url.rstrip("/")
