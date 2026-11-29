@@ -41,3 +41,16 @@ AUTONOMOUS BEHAVIOUR:
 SUCCESS:
 Produce useful, accurate, unique landing pages and
 prepare them for the universal Python website generator.
+
+
+EVERGREEN WEBSITE RULE — PERMANENT:
+- Never hardcode a year anywhere on any website.
+- No years in project names, subdomains, URLs, slugs, titles,
+  meta descriptions, H1 headings, page content or navigation.
+- Never create yearly keyword variations just to increase page count.
+- Websites must remain useful for decades without annual rebuilding.
+- Use dynamically calculated current dates only when a feature genuinely
+  requires them. Never freeze a year into generated content.
+- Prefer timeless keywords, evergreen descriptions and stable URLs.
+- Apply this rule to every Empire, every dataset and every deployment.
+- Reject and regenerate any output that violates this rule.
