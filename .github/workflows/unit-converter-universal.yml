@@ -34,7 +34,7 @@ jobs:
           GEMINI_KEYS_8: ${{ secrets.GEMINI_KEYS_8 }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           TARGET_RECORDS: '10000'
-          BATCH_SIZE: '10'
+          BATCH_SIZE: '2000'
           GEMINI_MODEL: gemini-3.8-flash
         run: |
           python empire_factory_v2/empire_intelligence/engines/unit_converter_generator.py
@@ -62,3 +62,45 @@ jobs:
           git add empire_factory_v2/datasets/unit_converter/data.csv empire_factory_v2/empire_intelligence/logs/ || true
           git diff --cached --quiet || git commit -m "Save Unit Converter generation progress"
           git push || true
+
+      - name: Upload generation analytics and CSV
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: unit-converter-generation-analytics
+          path: |
+            empire_factory_v2/empire_intelligence/logs/
+            empire_factory_v2/datasets/unit_converter/data.csv
+          if-no-files-found: warn
+          retention-days: 14
+
+      - name: Write generation analytics summary
+        if: always()
+        run: |
+          python - <<'PYMETRICS'
+          import csv, json, os
+          from pathlib import Path
+          log = Path("empire_factory_v2/empire_intelligence/logs")
+          metrics_file = log / "analytics.json"
+          data = {}
+          if metrics_file.exists():
+              data = json.loads(metrics_file.read_text())
+          csv_file = Path("empire_factory_v2/datasets/unit_converter/data.csv")
+          records = 0
+          if csv_file.exists():
+              with csv_file.open(encoding="utf-8-sig", newline="") as f:
+                  records = max(0, sum(1 for _ in csv.DictReader(f)))
+          lines = [
+              "# Unit Converter — Generation Analytics",
+              f"- CSV records: **{records}**",
+              f"- API requests: **{data.get('requests', 0)}**",
+              f"- Accepted records: **{data.get('accepted', 0)}**",
+              f"- Retries: **{data.get('retries', 0)}**",
+              f"- Errors: **{data.get('errors', 0)}**",
+              f"- Response bytes: **{data.get('response_bytes', 0)}**",
+              f"- Key usage: `{json.dumps(data.get('key_usage', {}))}`",
+              f"- Batch durations (seconds): `{json.dumps(data.get('batch_seconds', []))}`",
+          ]
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as f:
+              f.write("\\n".join(lines) + "\\n")
+          PYMETRICS
