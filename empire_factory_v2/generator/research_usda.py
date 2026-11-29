@@ -56,7 +56,7 @@ def read_csv_member(z, name):
 
 def slugify(text, fdc_id):
     slug = re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
-    return (slug[:75] or "food") + "-" + str(fdc_id)
+    return (slug[:75].rstrip("-") or "food") + "-" + str(fdc_id)
 
 def extract_dataset(label, release, url, records):
     archive = CACHE / (label.lower().replace(" ", "_") + ".zip")
