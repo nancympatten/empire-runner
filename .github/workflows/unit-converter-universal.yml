@@ -35,7 +35,7 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           TARGET_RECORDS: '10000'
           BATCH_SIZE: '10'
-          GEMINI_MODEL: gemini-2.5-flash
+          GEMINI_MODEL: gemini-3.8-flash
         run: |
           python empire_factory_v2/empire_intelligence/engines/unit_converter_generator.py
 
