@@ -1,0 +1,103 @@
+name: Launch Next Four Empires
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    name: Deploy ${{ matrix.niche }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - niche: time_zones
+            project: global-time-zone-guide
+            title: Global Time Zone Guide
+            description: Explore world time zones, UTC offsets and time differences.
+          - niche: calling_codes
+            project: country-calling-code-hub
+            title: Country Calling Code Hub
+            description: Explore international telephone calling codes and dialing prefixes.
+          - niche: currency_codes
+            project: world-currency-codes
+            title: World Currency Codes
+            description: Explore world currencies, currency names, symbols and ISO codes.
+          - niche: public_holidays
+            project: global-public-holidays
+            title: Global Public Holidays Guide
+            description: Explore public holidays, national observances and holiday calendars around the world.
+
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+      GOOGLE_SITE_VERIFICATION: ${{ secrets.GOOGLE_SITE_VERIFICATION }}
+      BING_SITE_VERIFICATION: ${{ secrets.BING_SITE_VERIFICATION }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Generate deterministic dataset
+        env:
+          EMPIRE_NICHE: ${{ matrix.niche }}
+          TARGET_RECORDS: "10000"
+        run: python empire_factory_v2/generator/four_empire_generator.py
+
+      - name: Build website
+        env:
+          NICHE: ${{ matrix.niche }}
+          PROJECT: ${{ matrix.project }}
+          SITE_TITLE: ${{ matrix.title }}
+          SITE_DESCRIPTION: ${{ matrix.description }}
+        run: |
+          python empire_factory_v2/generator/build.py \
+            --input "empire_factory_v2/datasets/four_empires/${NICHE}/data.csv" \
+            --output dist \
+            --site-url "https://${PROJECT}.pages.dev" \
+            --site-title "${SITE_TITLE}" \
+            --site-description "${SITE_DESCRIPTION}"
+
+      - name: Add search verification tags
+        run: |
+          python - <<'PY'
+          import os
+          from pathlib import Path
+          p = Path("dist/index.html")
+          if p.exists():
+              s = p.read_text(encoding="utf-8")
+              tags = ""
+              g = os.getenv("GOOGLE_SITE_VERIFICATION", "").strip()
+              b = os.getenv("BING_SITE_VERIFICATION", "").strip()
+              if g and "google-site-verification" not in s:
+                  tags += f'<meta name="google-site-verification" content="{g}">\n'
+              if b and "msvalidate.01" not in s:
+                  tags += f'<meta name="msvalidate.01" content="{b}">\n'
+              if tags and "</head>" in s:
+                  p.write_text(s.replace("</head>", tags + "</head>", 1), encoding="utf-8")
+          PY
+
+      - name: Install Wrangler
+        run: npm install --global wrangler
+
+      - name: Create Cloudflare Pages project
+        run: wrangler pages project create "${{ matrix.project }}" --production-branch main || true
+
+      - name: Deploy to Cloudflare Pages
+        run: wrangler pages deploy dist --project-name "${{ matrix.project }}" --branch main
+
+      - name: Save generated dataset
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.niche }}-dataset
+          path: empire_factory_v2/datasets/four_empires/${{ matrix.niche }}/data.csv
+          if-no-files-found: error
