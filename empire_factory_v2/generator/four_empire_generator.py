@@ -11,37 +11,37 @@ countries = """Afghanistan Albania Algeria Argentina Armenia Australia Austria A
 cities = """Delhi Mumbai Kolkata Chennai Bengaluru Hyderabad Pune Ahmedabad Jaipur Lucknow Dhaka Karachi Lahore Kathmandu Colombo Bangkok Jakarta Manila Hanoi Beijing Shanghai Tokyo Seoul Singapore Kuala Lumpur Bangkok Sydney Melbourne Auckland London Paris Berlin Madrid Rome Amsterdam Brussels Vienna Warsaw Prague Budapest Athens Istanbul Cairo Lagos Nairobi Johannesburg Accra Addis Ababa New York Los Angeles Chicago Houston Toronto Vancouver Mexico City Sao Paulo Buenos Aires Santiago Lima Bogota Moscow Dubai Riyadh Doha Tehran Baghdad Kabul""".split()
 
 configs = {
-"time_zones": {
-"title":"Global Time Zone Guide",
-"desc":"Explore world time zones, UTC offsets and time differences.",
-"source":"IANA Time Zone Database","url":"https://www.iana.org/time-zones",
-"subjects":"time zone UTC offset GMT offset daylight saving time standard time summer time winter time international date line time difference time conversion local time world clock time zone abbreviation UTC plus UTC minus time zone rules time zone database".split(),
-"places":cities+countries,
-"metrics":"guide explanation overview meaning conversion comparison reference rules history usage".split()
-},
-"calling_codes": {
-"title":"Country Calling Code Hub",
-"desc":"Explore international telephone calling codes and dialing prefixes.",
-"source":"International Telecommunication Union","url":"https://www.itu.int/",
-"subjects":"international calling code country phone code telephone dialing code international dialing prefix country calling prefix phone number format E164 dialing from abroad international telephone number mobile dialing landline dialing country code lookup".split(),
+"capital_cities": {
+"title":"World Capital Cities Guide",
+"desc":"Explore country capitals, capital city facts and geographic references.",
+"source":"CIA World Factbook","url":"https://www.cia.gov/the-world-factbook/",
+"subjects":"capital city country capital national capital official capital administrative capital capital city name capital location capital facts capital reference capital geography capital city guide seat of government".split(),
 "places":countries,
-"metrics":"guide explanation format dialing instructions reference lookup overview international calls phone number structure".split()
+"metrics":"guide reference overview facts location geography explanation information comparison".split()
 },
-"currency_codes": {
-"title":"World Currency Codes",
-"desc":"Explore world currencies, currency names, symbols and ISO codes.",
-"source":"Unicode CLDR Currency Data","url":"https://cldr.unicode.org/",
-"subjects":"currency code currency symbol currency name ISO 4217 currency minor unit currency decimal digits currency abbreviation monetary unit national currency banknote coin currency formatting currency display currency fraction digits".split(),
+"country_languages": {
+"title":"World Country Languages Guide",
+"desc":"Explore languages spoken, official languages and language diversity around the world.",
+"source":"UNESCO","url":"https://www.unesco.org/",
+"subjects":"official language national language languages spoken primary language regional language common languages language diversity native language language reference language facts multilingual country language".split(),
 "places":countries,
-"metrics":"guide reference meaning format overview usage explanation international comparison currency data".split()
+"metrics":"guide reference overview facts information explanation usage diversity history comparison".split()
 },
-"public_holidays": {
-"title":"Global Public Holidays Guide",
-"desc":"Explore public holidays, national observances and holiday calendars around the world.",
-"source":"Nager.Date Public Holidays","url":"https://date.nager.at/",
-"subjects":"public holidays national holidays bank holidays government holidays federal holidays regional holidays national observances religious holidays cultural festivals independence day national day remembrance day school holidays holiday calendar".split(),
+"internet_domains": {
+"title":"Country Internet Domain Guide",
+"desc":"Explore country code top-level domains and internet domain extensions.",
+"source":"IANA Root Zone Database","url":"https://www.iana.org/domains/root/db",
+"subjects":"country internet domain country code top level domain ccTLD domain extension internet suffix country domain web address domain name extension national internet domain domain code".split(),
 "places":countries,
-"metrics":"calendar guide overview planning reference observance types date rules holiday information regional differences".split()
+"metrics":"guide reference overview meaning explanation lookup format usage information registration".split()
+},
+"iso_country_codes": {
+"title":"ISO Country Codes Guide",
+"desc":"Explore country identifiers, ISO country codes and international country abbreviations.",
+"source":"International Organization for Standardization","url":"https://www.iso.org/iso-3166-country-codes.html",
+"subjects":"ISO country code ISO 3166 country abbreviation two letter country code three letter country code numeric country code international country identifier country code list country code reference country abbreviation".split(),
+"places":countries,
+"metrics":"guide reference overview meaning format lookup explanation usage information comparison".split()
 }
 }
 
