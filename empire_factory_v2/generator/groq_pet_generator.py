@@ -100,7 +100,9 @@ def request_page(index, name, kind):
         key = KEYS[(index + attempt) % len(KEYS)]
         req = urllib.request.Request(URL, data=body, headers={
             "Authorization":"Bearer " + key,
-            "Content-Type":"application/json"
+            "Content-Type":"application/json",
+            "Accept":"application/json",
+            "User-Agent":"EmpireFactoryPetGenerator/1.0"
         })
         try:
             with urllib.request.urlopen(req, timeout=120) as response:
