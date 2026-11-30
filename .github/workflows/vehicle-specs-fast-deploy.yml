@@ -1,0 +1,35 @@
+name: Vehicle Specs - Fast Build and Deploy
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build-deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      PROJECT_NAME: vehicle-specs-fuel-economy
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Generate 10,000 rich vehicle records
+        run: python empire_factory_v2/generator/research_vehicle.py
+      - name: Build website
+        run: |
+          python empire_factory_v2/generator/build.py --input empire_factory_v2/datasets/vehicle_specs/data.csv --output dist --site-url "https://${PROJECT_NAME}.pages.dev"
+          echo "===== BUILD SUMMARY ====="
+          echo "HTML PAGES: $(find dist -name index.html | wc -l)"
+          du -sh dist
+          test -s dist/sitemap.xml
+          test -s dist/robots.txt
+      - name: Create Cloudflare Pages project if needed
+        run: npx --yes wrangler@4 pages project create "$PROJECT_NAME" --production-branch main || true
+      - name: Deploy website
+        run: npx --yes wrangler@4 pages deploy dist --project-name "$PROJECT_NAME" --branch main
