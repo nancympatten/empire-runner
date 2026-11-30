@@ -11,37 +11,37 @@ countries = """Afghanistan Albania Algeria Argentina Armenia Australia Austria A
 cities = """Delhi Mumbai Kolkata Chennai Bengaluru Hyderabad Pune Ahmedabad Jaipur Lucknow Dhaka Karachi Lahore Kathmandu Colombo Bangkok Jakarta Manila Hanoi Beijing Shanghai Tokyo Seoul Singapore Kuala Lumpur Bangkok Sydney Melbourne Auckland London Paris Berlin Madrid Rome Amsterdam Brussels Vienna Warsaw Prague Budapest Athens Istanbul Cairo Lagos Nairobi Johannesburg Accra Addis Ababa New York Los Angeles Chicago Houston Toronto Vancouver Mexico City Sao Paulo Buenos Aires Santiago Lima Bogota Moscow Dubai Riyadh Doha Tehran Baghdad Kabul""".split()
 
 configs = {
-"air_quality": {
-"title":"Air Quality Reference Hub",
-"desc":"Explore air quality indicators, pollutants and monitoring concepts.",
-"source":"OpenAQ Documentation","url":"https://docs.openaq.org/",
-"subjects":"PM2.5 PM10 particulate matter nitrogen dioxide NO2 ozone O3 sulfur dioxide SO2 carbon monoxide CO AQI air quality index air pollution exposure ambient pollution fine particles coarse particles ground level ozone pollution monitoring air sensors emissions air quality standards indoor air quality outdoor air quality dust smoke wildfire smoke traffic pollution industrial emissions atmospheric particles pollution levels air monitoring stations air quality health indicators".split(),
+"time_zones": {
+"title":"Global Time Zone Guide",
+"desc":"Explore world time zones, UTC offsets and time differences.",
+"source":"IANA Time Zone Database","url":"https://www.iana.org/time-zones",
+"subjects":"time zone UTC offset GMT offset daylight saving time standard time summer time winter time international date line time difference time conversion local time world clock time zone abbreviation UTC plus UTC minus time zone rules time zone database".split(),
 "places":cities+countries,
-"metrics":"meaning measurement sources monitoring interpretation health context comparison data quality".split()
+"metrics":"guide explanation overview meaning conversion comparison reference rules history usage".split()
 },
-"water_quality": {
-"title":"Water Quality Data Hub",
-"desc":"Explore water quality indicators, measurements and monitoring concepts.",
-"source":"USGS Water Data","url":"https://api.waterdata.usgs.gov/",
-"subjects":"pH dissolved oxygen turbidity conductivity salinity nitrate phosphate chloride fluoride arsenic lead mercury bacteria E coli coliform water temperature total dissolved solids TDS hardness alkalinity ammonia phosphorus sediment contaminants groundwater surface water drinking water wastewater river water lake water freshwater ocean water nutrients microplastics".split(),
-"places":cities+countries,
-"metrics":"meaning measurement monitoring standards interpretation testing sources treatment safety sampling".split()
-},
-"country_statistics": {
-"title":"Global Country Statistics",
-"desc":"Explore country statistics and international development indicators.",
-"source":"World Bank Data","url":"https://data.worldbank.org/",
-"subjects":"population GDP GDP per capita inflation unemployment life expectancy literacy school enrollment poverty exports imports public debt internet users electricity access urban population rural population birth rate death rate fertility rate health expenditure education expenditure CO2 emissions renewable energy access to water employment labor force trade balance economic growth agricultural employment industry services population density infant mortality maternal health".split(),
+"calling_codes": {
+"title":"Country Calling Code Hub",
+"desc":"Explore international telephone calling codes and dialing prefixes.",
+"source":"International Telecommunication Union","url":"https://www.itu.int/",
+"subjects":"international calling code country phone code telephone dialing code international dialing prefix country calling prefix phone number format E164 dialing from abroad international telephone number mobile dialing landline dialing country code lookup".split(),
 "places":countries,
-"metrics":"indicator overview meaning measurement trends comparison data sources methodology development".split()
+"metrics":"guide explanation format dialing instructions reference lookup overview international calls phone number structure".split()
 },
-"agriculture_statistics": {
-"title":"World Agriculture Statistics",
-"desc":"Explore global agriculture indicators, crops and food production statistics.",
-"source":"FAOSTAT","url":"https://www.fao.org/faostat/",
-"subjects":"wheat rice maize corn barley oats soybean soybeans cotton sugarcane coffee cocoa tea potatoes tomatoes onions cassava millet sorghum bananas apples oranges grapes poultry cattle beef milk eggs pork fish aquaculture fertilizer irrigation farmland crop yield food production agricultural land harvested area livestock".split(),
+"currency_codes": {
+"title":"World Currency Codes",
+"desc":"Explore world currencies, currency names, symbols and ISO codes.",
+"source":"Unicode CLDR Currency Data","url":"https://cldr.unicode.org/",
+"subjects":"currency code currency symbol currency name ISO 4217 currency minor unit currency decimal digits currency abbreviation monetary unit national currency banknote coin currency formatting currency display currency fraction digits".split(),
 "places":countries,
-"metrics":"production yield harvested area cultivation trade exports imports consumption price acreage productivity overview trends".split()
+"metrics":"guide reference meaning format overview usage explanation international comparison currency data".split()
+},
+"public_holidays": {
+"title":"Global Public Holidays Guide",
+"desc":"Explore public holidays, national observances and holiday calendars around the world.",
+"source":"Nager.Date Public Holidays","url":"https://date.nager.at/",
+"subjects":"public holidays national holidays bank holidays government holidays federal holidays regional holidays national observances religious holidays cultural festivals independence day national day remembrance day school holidays holiday calendar".split(),
+"places":countries,
+"metrics":"calendar guide overview planning reference observance types date rules holiday information regional differences".split()
 }
 }
 
