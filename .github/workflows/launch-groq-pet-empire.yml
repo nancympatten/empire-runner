@@ -1,0 +1,80 @@
+name: Launch Groq Pet Breed Empire
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Generate SEO content with Groq
+        env:
+          GROQ_API_KEY_1: ${{ secrets.GROQ_API_KEY_1 }}
+          GROQ_API_KEY_2: ${{ secrets.GROQ_API_KEY_2 }}
+          GROQ_API_KEY_3: ${{ secrets.GROQ_API_KEY_3 }}
+        run: python empire_factory_v2/generator/groq_pet_generator.py
+
+      - name: Build website
+        run: |
+          python empire_factory_v2/generator/build.py \
+            --input empire_factory_v2/datasets/groq_pet_empire/data.csv \
+            --output dist \
+            --site-url https://pet-breed-guide-hub.pages.dev \
+            --site-title "Pet Breed Guide Hub" \
+            --site-description "Practical guides to dog mixes, cat breeds, temperament, grooming, training and responsible pet care."
+
+      - name: Add Google and Bing verification tags
+        env:
+          GOOGLE_SITE_VERIFICATION: ${{ secrets.GOOGLE_SITE_VERIFICATION }}
+          BING_SITE_VERIFICATION: ${{ secrets.BING_SITE_VERIFICATION }}
+        run: |
+          python - <<'PY'
+          import os
+          from pathlib import Path
+          p = Path("dist/index.html")
+          if p.exists():
+              s = p.read_text(encoding="utf-8")
+              tags = ""
+              g = os.getenv("GOOGLE_SITE_VERIFICATION", "").strip()
+              b = os.getenv("BING_SITE_VERIFICATION", "").strip()
+              if g and "google-site-verification" not in s:
+                  tags += f'<meta name="google-site-verification" content="{g}">\n'
+              if b and "msvalidate.01" not in s:
+                  tags += f'<meta name="msvalidate.01" content="{b}">\n'
+              if tags and "</head>" in s:
+                  p.write_text(s.replace("</head>", tags + "</head>", 1), encoding="utf-8")
+          PY
+
+      - name: Install Wrangler
+        run: npm install --global wrangler
+
+      - name: Create Cloudflare Pages project
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+        run: wrangler pages project create pet-breed-guide-hub --production-branch main || true
+
+      - name: Deploy to Cloudflare Pages
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+        run: wrangler pages deploy dist --project-name pet-breed-guide-hub --branch main
+
+      - name: Save generated dataset
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: groq-pet-breed-dataset
+          path: empire_factory_v2/datasets/groq_pet_empire/
+          if-no-files-found: warn
