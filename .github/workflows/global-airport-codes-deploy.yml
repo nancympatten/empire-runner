@@ -1,0 +1,33 @@
+name: Global Airport Codes Deploy
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build-deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+      GSC_VERIFICATION_CODE: ${{ secrets.GOOGLE_SITE_VERIFICATION }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Generate CSV and build 10,000 pages
+        run: python empire_factory_v2/generator/airport_empire.py
+      - name: Save generated CSV
+        uses: actions/upload-artifact@v4
+        with:
+          name: global-airport-codes-data
+          path: empire_factory_v2/datasets/airport_codes/data.csv
+          retention-days: 30
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Create Cloudflare Pages project if needed
+        run: npx --yes wrangler@4 pages project create global-airport-codes --production-branch main || true
+      - name: Deploy to Cloudflare Pages
+        run: npx --yes wrangler@4 pages deploy dist --project-name global-airport-codes --branch main
