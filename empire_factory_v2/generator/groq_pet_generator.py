@@ -116,9 +116,15 @@ def request_page(index, name, kind):
                 raise ValueError("Generated page is too short")
             return data
         except urllib.error.HTTPError as e:
-            last_error = f"HTTP {e.code}"
+            detail = e.read().decode("utf-8", errors="replace")[:1500]
+            for secret in KEYS:
+                if secret:
+                    detail = detail.replace(secret, "[REDACTED]")
+            detail = detail.replace("Bearer ", "Bearer [REDACTED] ")
+            last_error = f"HTTP {e.code}: {detail}"
+            print(f"Groq API diagnostic (key hidden): {last_error}", flush=True)
             if e.code not in (401, 429, 500, 502, 503, 504):
-                raise RuntimeError(f"Groq request failed: HTTP {e.code}") from None
+                raise RuntimeError(f"Groq request failed: {last_error}") from None
             retry = e.headers.get("Retry-After")
             delay = min(60, int(retry)) if retry and retry.isdigit() else min(60, 2 ** min(attempt, 6))
             time.sleep(delay)
