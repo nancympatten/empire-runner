@@ -1,97 +1,107 @@
-import os,csv,json,re,time,urllib.request,urllib.error
+import csv, os, re
 from pathlib import Path
 from datetime import date
+from itertools import product
 
-NICHES={
-"air_quality":{
+TARGET = int(os.getenv("TARGET_RECORDS", "10000"))
+NICHE = os.getenv("EMPIRE_NICHE", "air_quality")
+
+countries = """Afghanistan Albania Algeria Argentina Armenia Australia Austria Azerbaijan Bahrain Bangladesh Belarus Belgium Belize Benin Bhutan Bolivia Botswana Brazil Bulgaria Cambodia Cameroon Canada Chile China Colombia Costa Rica Croatia Cuba Cyprus Czech Republic Denmark Dominican Republic Ecuador Egypt Estonia Ethiopia Fiji Finland France Georgia Germany Ghana Greece Guatemala Honduras Hungary Iceland India Indonesia Iran Iraq Ireland Israel Italy Jamaica Japan Jordan Kazakhstan Kenya Kuwait Laos Latvia Lebanon Lithuania Luxembourg Madagascar Malawi Malaysia Maldives Mali Malta Mexico Mongolia Morocco Mozambique Myanmar Namibia Nepal Netherlands New Zealand Nicaragua Niger Nigeria North Macedonia Norway Oman Pakistan Panama Papua New Guinea Paraguay Peru Philippines Poland Portugal Qatar Romania Russia Rwanda Saudi Arabia Senegal Serbia Singapore Slovakia Slovenia Somalia South Africa South Korea Spain Sri Lanka Sudan Sweden Switzerland Syria Taiwan Tajikistan Tanzania Thailand Tunisia Turkey Uganda Ukraine United Arab Emirates United Kingdom United States Uruguay Uzbekistan Venezuela Vietnam Yemen Zambia Zimbabwe""".split()
+
+cities = """Delhi Mumbai Kolkata Chennai Bengaluru Hyderabad Pune Ahmedabad Jaipur Lucknow Dhaka Karachi Lahore Kathmandu Colombo Bangkok Jakarta Manila Hanoi Beijing Shanghai Tokyo Seoul Singapore Kuala Lumpur Bangkok Sydney Melbourne Auckland London Paris Berlin Madrid Rome Amsterdam Brussels Vienna Warsaw Prague Budapest Athens Istanbul Cairo Lagos Nairobi Johannesburg Accra Addis Ababa New York Los Angeles Chicago Houston Toronto Vancouver Mexico City Sao Paulo Buenos Aires Santiago Lima Bogota Moscow Dubai Riyadh Doha Tehran Baghdad Kabul""".split()
+
+configs = {
+"air_quality": {
 "title":"Air Quality Reference Hub",
-"topic":"air quality, air pollutants, PM2.5, PM10, AQI interpretation, monitoring stations, health guidance and measurement concepts",
-"source":"OpenAQ",
-"url":"https://docs.openaq.org/"
+"desc":"Explore air quality indicators, pollutants and monitoring concepts.",
+"source":"OpenAQ Documentation","url":"https://docs.openaq.org/",
+"subjects":"PM2.5 PM10 particulate matter nitrogen dioxide NO2 ozone O3 sulfur dioxide SO2 carbon monoxide CO AQI air quality index air pollution exposure ambient pollution fine particles coarse particles ground level ozone pollution monitoring air sensors emissions air quality standards indoor air quality outdoor air quality dust smoke wildfire smoke traffic pollution industrial emissions atmospheric particles pollution levels air monitoring stations air quality health indicators".split(),
+"places":cities+countries,
+"metrics":"meaning measurement sources monitoring interpretation health context comparison data quality".split()
 },
-"water_quality":{
+"water_quality": {
 "title":"Water Quality Data Hub",
-"topic":"water quality indicators, pH, dissolved oxygen, turbidity, conductivity, water sampling, monitoring and interpretation",
-"source":"USGS Water Data",
-"url":"https://api.waterdata.usgs.gov/"
+"desc":"Explore water quality indicators, measurements and monitoring concepts.",
+"source":"USGS Water Data","url":"https://api.waterdata.usgs.gov/",
+"subjects":"pH dissolved oxygen turbidity conductivity salinity nitrate phosphate chloride fluoride arsenic lead mercury bacteria E coli coliform water temperature total dissolved solids TDS hardness alkalinity ammonia phosphorus sediment contaminants groundwater surface water drinking water wastewater river water lake water freshwater ocean water nutrients microplastics".split(),
+"places":cities+countries,
+"metrics":"meaning measurement monitoring standards interpretation testing sources treatment safety sampling".split()
 },
-"country_statistics":{
+"country_statistics": {
 "title":"Global Country Statistics",
-"topic":"country demographics, population indicators, economic statistics, education, health, development and international statistical measures",
-"source":"World Bank Data",
-"url":"https://data.worldbank.org/"
+"desc":"Explore country statistics and international development indicators.",
+"source":"World Bank Data","url":"https://data.worldbank.org/",
+"subjects":"population GDP GDP per capita inflation unemployment life expectancy literacy school enrollment poverty exports imports public debt internet users electricity access urban population rural population birth rate death rate fertility rate health expenditure education expenditure CO2 emissions renewable energy access to water employment labor force trade balance economic growth agricultural employment industry services population density infant mortality maternal health".split(),
+"places":countries,
+"metrics":"indicator overview meaning measurement trends comparison data sources methodology development".split()
 },
-"agriculture_statistics":{
+"agriculture_statistics": {
 "title":"World Agriculture Statistics",
-"topic":"crop production, agricultural land, yields, irrigation, livestock, food production, farm indicators and agricultural statistics",
-"source":"FAOSTAT",
-"url":"https://www.fao.org/faostat/"
+"desc":"Explore global agriculture indicators, crops and food production statistics.",
+"source":"FAOSTAT","url":"https://www.fao.org/faostat/",
+"subjects":"wheat rice maize corn barley oats soybean soybeans cotton sugarcane coffee cocoa tea potatoes tomatoes onions cassava millet sorghum bananas apples oranges grapes poultry cattle beef milk eggs pork fish aquaculture fertilizer irrigation farmland crop yield food production agricultural land harvested area livestock".split(),
+"places":countries,
+"metrics":"production yield harvested area cultivation trade exports imports consumption price acreage productivity overview trends".split()
 }
 }
-name=os.environ["EMPIRE_NICHE"]
-cfg=NICHES[name]
-target=int(os.getenv("TARGET_RECORDS","10000"))
-batch=int(os.getenv("BATCH_SIZE","10"))
-model=os.getenv("GEMINI_MODEL","gemini-2.5-flash")
-out=Path(f"empire_factory_v2/datasets/{name}/data.csv")
-out.parent.mkdir(parents=True,exist_ok=True)
-fields=["slug","keyword","title","meta_description","h1","content","category","source_name","source_url","verified_date","last_updated","faq1_q","faq1_a","faq2_q","faq2_a","faq3_q","faq3_a","related_slugs"]
-raw=os.getenv("GEMINI_KEYS_8","") or os.getenv("GEMINI_API_KEY","")
-try:
-    obj=json.loads(raw)
-    keys=list(obj.values()) if isinstance(obj,dict) else obj if isinstance(obj,list) else [raw]
-except Exception:
-    keys=re.split(r"[,;\n]+",raw)
-keys=list(dict.fromkeys(str(x).strip() for x in keys if str(x).strip()))
-if not keys: raise SystemExit("No Gemini API keys configured.")
-rows=[]; slugs=set(); keywords=set(); keypos=0
-today=date.today().isoformat()
-def log(s):
-    print(f"[{name}] {s}",flush=True)
-def clean_slug(s):
-    s=re.sub(r"[^a-z0-9]+","-",str(s).lower()).strip("-")
-    return s[:90].strip("-")
-while len(rows)<target:
-    count=min(batch,target-len(rows))
-    prompt=f"""Create exactly {count} distinct, useful SEO reference-page records about {cfg['topic']}.
-This is an educational reference website, NOT a live-data feed. Do not invent current measurements, rankings, country values, dates, statistics or numeric claims. Explain concepts, definitions, methods, interpretation, limitations and how readers can consult the official source.
-Return ONLY a JSON array. Each object must have these keys:
-keyword,title,meta_description,h1,content,category,faq1_q,faq1_a,faq2_q,faq2_a,faq3_q,faq3_a.
-Make every keyword and page genuinely distinct, avoid near-duplicates and year-specific phrases. Content should contain 3-5 useful paragraphs separated by newline characters, be original and accurate. Titles <=70 chars; descriptions <=160 chars. Do not include HTML tags.
-Already used keywords (avoid these): {json.dumps(list(keywords)[-150:])}
-Create {count} new records now."""
-    data=json.dumps({"contents":[{"parts":[{"text":prompt}]}],"generationConfig":{"responseMimeType":"application/json","temperature":0.35}}).encode()
-    got=None
-    for attempt in range(12):
-        key=keys[keypos%len(keys)]; keypos+=1
-        url=f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
-        req=urllib.request.Request(url,data=data,headers={"Content-Type":"application/json","x-goog-api-key":key})
-        try:
-            with urllib.request.urlopen(req,timeout=120) as r: response=json.loads(r.read())
-            text=response["candidates"][0]["content"]["parts"][0]["text"]
-            text=re.sub(r"^```(?:json)?\s*|\s*```$","",text.strip())
-            got=json.loads(text)
-            if isinstance(got,dict): got=got.get("records",got.get("pages",[]))
-            if not isinstance(got,list): raise ValueError("Response is not a JSON list")
-            break
-        except Exception as e:
-            log(f"Attempt {attempt+1}/12 failed: {type(e).__name__}: {e}")
-            time.sleep(min(5*(attempt+1),45))
-    if got is None: raise SystemExit("Gemini retries exhausted; workflow stopped.")
-    accepted=0
-    for item in got:
-        if not isinstance(item,dict): continue
-        kw=str(item.get("keyword","")).strip()
-        slug=clean_slug(item.get("slug") or kw)
-        if not kw or not slug or slug in slugs or kw.casefold() in keywords: continue
-        required=["title","meta_description","h1","content"]
-        if any(not str(item.get(k,"")).strip() for k in required): continue
-        row={k:str(item.get(k,"")).strip() for k in fields}
-        row.update(slug=slug,keyword=kw,source_name=cfg["source"],source_url=cfg["url"],verified_date=today,last_updated=today)
-        rows.append(row); slugs.add(slug); keywords.add(kw.casefold()); accepted+=1
-        if len(rows)>=target: break
-    with out.open("w",encoding="utf-8",newline="") as f:
-        w=csv.DictWriter(f,fieldnames=fields); w.writeheader(); w.writerows(rows)
-    log(f"Checkpoint saved: {len(rows)}/{target}; accepted this batch: {accepted}")
-    if accepted==0: time.sleep(3)
-log(f"GENERATION COMPLETE: {len(rows)} unique records -> {out}")
+
+cfg = configs[NICHE]
+out = Path("empire_factory_v2/datasets/four_empires") / NICHE
+out.mkdir(parents=True, exist_ok=True)
+today = date.today().isoformat()
+
+def slugify(s):
+    s = s.lower().replace("&", " and ")
+    return re.sub(r"[^a-z0-9]+", "-", s).strip("-")
+
+rows = []
+seen = set()
+for subject, place, metric in product(cfg["subjects"], cfg["places"], cfg["metrics"]):
+    keyword = f"{subject} {metric} in {place}"
+    slug = slugify(keyword)
+    if slug in seen:
+        continue
+    seen.add(slug)
+    title = f"{subject.title()} {metric.title()} in {place} | Guide"
+    h1 = f"{subject.title()} {metric.title()} in {place}"
+    desc = f"Understand {subject} {metric} in {place}, including definitions, measurement methods, data sources and useful context."
+    content = (
+        f"{h1}\n\n"
+        f"This reference page explains {subject} and how {metric} can be understood in {place}. "
+        f"It introduces the key terminology, explains how information is collected and describes "
+        f"important considerations when interpreting published information.\n\n"
+        f"## Understanding the indicator\n\n"
+        f"{subject.title()} can be used as an important topic for research, planning and comparison. "
+        f"The meaning of a measurement depends on its definition, units, coverage, collection method "
+        f"and reporting period. Always review the methodology supplied by the original data publisher.\n\n"
+        f"## Measurement and interpretation\n\n"
+        f"When reviewing {metric} information for {place}, check the geographic coverage, measurement "
+        f"units, sampling approach and publication notes. Different sources may use different "
+        f"definitions, so figures should only be compared when their methods are compatible.\n\n"
+        f"## Data sources\n\n"
+        f"This page provides educational context. Consult {cfg['source']} for original datasets, "
+        f"documentation and methodology. This page does not claim to provide live measurements "
+        f"or independently verified current values.\n\n"
+        f"## Important considerations\n\n"
+        f"Check source documentation, dates, units and limitations before using information in "
+        f"research or decisions. Use comparable definitions when comparing locations."
+    )
+    rows.append({
+        "slug":slug, "keyword":keyword, "title":title,
+        "meta_description":desc, "h1":h1, "content":content,
+        "category":subject, "source_name":cfg["source"],
+        "source_url":cfg["url"], "verified_date":today,
+        "last_updated":today
+    })
+    if len(rows) >= TARGET:
+        break
+
+if len(rows) < TARGET:
+    raise SystemExit(f"Only generated {len(rows)} unique rows; need {TARGET}")
+
+with (out / "data.csv").open("w", newline="", encoding="utf-8") as f:
+    writer = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
+    writer.writeheader()
+    writer.writerows(rows)
+
+print(f"[{NICHE}] Generated {len(rows)} unique records: {out / 'data.csv'}")
