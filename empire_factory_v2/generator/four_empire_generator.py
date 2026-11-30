@@ -11,37 +11,37 @@ countries = """Afghanistan Albania Algeria Argentina Armenia Australia Austria A
 cities = """Delhi Mumbai Kolkata Chennai Bengaluru Hyderabad Pune Ahmedabad Jaipur Lucknow Dhaka Karachi Lahore Kathmandu Colombo Bangkok Jakarta Manila Hanoi Beijing Shanghai Tokyo Seoul Singapore Kuala Lumpur Bangkok Sydney Melbourne Auckland London Paris Berlin Madrid Rome Amsterdam Brussels Vienna Warsaw Prague Budapest Athens Istanbul Cairo Lagos Nairobi Johannesburg Accra Addis Ababa New York Los Angeles Chicago Houston Toronto Vancouver Mexico City Sao Paulo Buenos Aires Santiago Lima Bogota Moscow Dubai Riyadh Doha Tehran Baghdad Kabul""".split()
 
 configs = {
-"capital_cities": {
-"title":"World Capital Cities Guide",
-"desc":"Explore country capitals, capital city facts and geographic references.",
+"country_flags": {
+"title":"World Country Flags Guide",
+"desc":"Explore national flags, flag designs, colours and country flag references.",
 "source":"CIA World Factbook","url":"https://www.cia.gov/the-world-factbook/",
-"subjects":"capital city country capital national capital official capital administrative capital capital city name capital location capital facts capital reference capital geography capital city guide seat of government".split(),
+"subjects":"country flag national flag flag colours flag symbols flag design flag meaning flag history flag proportions flag description flag identification national symbols country banner flag patterns flag reference".split(),
 "places":countries,
-"metrics":"guide reference overview facts location geography explanation information comparison".split()
+"metrics":"guide reference overview meaning explanation history design facts information comparison".split()
 },
-"country_languages": {
-"title":"World Country Languages Guide",
-"desc":"Explore languages spoken, official languages and language diversity around the world.",
-"source":"UNESCO","url":"https://www.unesco.org/",
-"subjects":"official language national language languages spoken primary language regional language common languages language diversity native language language reference language facts multilingual country language".split(),
+"driving_side": {
+"title":"Country Driving Side Guide",
+"desc":"Explore left-hand and right-hand traffic rules around the world.",
+"source":"World Standards","url":"https://www.worldstandards.eu/cars/list-of-left-driving-countries/",
+"subjects":"driving side left hand traffic right hand traffic road driving direction traffic side car driving side vehicle traffic rules road travel driving orientation steering wheel position country road system".split(),
 "places":countries,
-"metrics":"guide reference overview facts information explanation usage diversity history comparison".split()
+"metrics":"guide reference overview explanation comparison information rules travel facts overview".split()
 },
-"internet_domains": {
-"title":"Country Internet Domain Guide",
-"desc":"Explore country code top-level domains and internet domain extensions.",
-"source":"IANA Root Zone Database","url":"https://www.iana.org/domains/root/db",
-"subjects":"country internet domain country code top level domain ccTLD domain extension internet suffix country domain web address domain name extension national internet domain domain code".split(),
+"electricity_plugs": {
+"title":"World Electrical Plugs and Voltage Guide",
+"desc":"Explore electrical plug types, voltage and power frequency around the world.",
+"source":"International Electrotechnical Commission","url":"https://www.iec.ch/world-plugs",
+"subjects":"electrical plug type power plug socket type mains voltage electricity voltage power frequency electrical outlet plug adapter travel adapter wall socket power supply electrical standards plug compatibility".split(),
 "places":countries,
-"metrics":"guide reference overview meaning explanation lookup format usage information registration".split()
+"metrics":"guide reference overview explanation format information comparison travel facts standards".split()
 },
-"iso_country_codes": {
-"title":"ISO Country Codes Guide",
-"desc":"Explore country identifiers, ISO country codes and international country abbreviations.",
-"source":"International Organization for Standardization","url":"https://www.iso.org/iso-3166-country-codes.html",
-"subjects":"ISO country code ISO 3166 country abbreviation two letter country code three letter country code numeric country code international country identifier country code list country code reference country abbreviation".split(),
+"country_demonyms": {
+"title":"Country Demonyms and Nationalities Guide",
+"desc":"Explore country names, demonyms and nationality terms around the world.",
+"source":"United Nations","url":"https://www.un.org/",
+"subjects":"country demonym nationality adjective for people country name national identity citizen name people from country country adjective national name demonym meaning nationality terminology".split(),
 "places":countries,
-"metrics":"guide reference overview meaning format lookup explanation usage information comparison".split()
+"metrics":"guide reference overview meaning explanation usage examples information language facts".split()
 }
 }
 
