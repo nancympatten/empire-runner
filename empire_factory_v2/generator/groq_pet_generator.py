@@ -3,7 +3,7 @@ from pathlib import Path
 from datetime import datetime, timezone
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
-MODEL = "llama-3.3-70b-versatile"
+MODEL = "openai/gpt-oss-120b"
 URL = "https://api.groq.com/openai/v1/chat/completions"
 KEYS = [os.getenv(f"GROQ_API_KEY_{i}", "").strip() for i in (1,2,3)]
 KEYS = [k for k in KEYS if k]
