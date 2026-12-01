@@ -41,7 +41,7 @@ try:
     if NICHE == "postal_codes":
         z = zipfile.ZipFile(io.BytesIO(raw))
         with z.open(z.namelist()[0]) as f:
-            for r in csv.reader(io.TextIOWrapper(f, encoding="utf-8")):
+            for r in csv.reader(io.TextIOWrapper(f, encoding="utf-8"), delimiter="\t"):
                 if len(r) >= 10:
                     add("|".join(r[:3]),r[2],r[0],f"Postal code: {r[1]}; administrative area: {r[3]} {r[4]} {r[5]}",r[9],r[10] if len(r)>10 else "")
     elif NICHE == "cities":

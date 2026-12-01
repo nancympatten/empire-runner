@@ -1,0 +1,56 @@
+name: Deploy Postal Code Empire
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+      GOOGLE_SITE_VERIFICATION: ${{ secrets.GOOGLE_SITE_VERIFICATION }}
+      BING_SITE_VERIFICATION: ${{ secrets.BING_SITE_VERIFICATION }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Download and validate postal dataset
+        env:
+          EMPIRE_NICHE: postal_codes
+        run: python empire_factory_v2/generator/new_data_empires.py
+      - name: Build website
+        run: |
+          python empire_factory_v2/generator/build.py \
+            --input empire_factory_v2/datasets/new_data_empires/postal_codes/data.csv \
+            --output dist \
+            --site-url https://global-postal-code-directory.pages.dev \
+            --site-title "Global Postal Code Directory" \
+            --site-description "Search real postal codes and geographic postal references worldwide."
+      - name: Add search verification tags
+        run: |
+          python - <<'PY2'
+          import os
+          from pathlib import Path
+          p=Path("dist/index.html")
+          s=p.read_text(encoding="utf-8")
+          tags=""
+          g=os.getenv("GOOGLE_SITE_VERIFICATION","").strip()
+          b=os.getenv("BING_SITE_VERIFICATION","").strip()
+          if g: tags+=f'<meta name="google-site-verification" content="{g}">\n'
+          if b: tags+=f'<meta name="msvalidate.01" content="{b}">\n'
+          if tags and "</head>" in s:
+              p.write_text(s.replace("</head>",tags+"</head>",1),encoding="utf-8")
+          PY2
+      - name: Install Wrangler
+        run: npm install --global wrangler
+      - name: Create Cloudflare Pages project
+        run: wrangler pages project create global-postal-code-directory --production-branch main || true
+      - name: Deploy Postal Code Empire
+        run: wrangler pages deploy dist --project-name global-postal-code-directory --branch main
+      - name: Save dataset artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: postal-codes-dataset
+          path: empire_factory_v2/datasets/new_data_empires/postal_codes/data.csv
